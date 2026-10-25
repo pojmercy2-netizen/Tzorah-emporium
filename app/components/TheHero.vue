@@ -16,7 +16,7 @@
     <div class="container hero__container">
       <div class="hero__content">
         <!-- Eyebrow -->
-        <div class="hero__eyebrow-wrapper">
+        <div class="hero__eyebrow-wrapper" v-reveal="{ effect: 'blur', delay: 100, duration: 800 }">
           <span class="hero__eyebrow-line" aria-hidden="true"></span>
           <span class="hero__eyebrow">Welcome to the Emporium</span>
           <span class="hero__eyebrow-line" aria-hidden="true"></span>
@@ -24,13 +24,13 @@
 
         <!-- 3-Line Centered Headline -->
         <h1 class="hero__title">
-          <span class="hero__title-line">Scent Tells a</span>
-          <span class="hero__title-line hero__title-line--highlight">Story Only You</span>
-          <span class="hero__title-line">Can Tell</span>
+          <span class="hero__title-line" v-reveal="{ effect: 'fade-up', delay: 200, duration: 850 }">Scent Tells a</span>
+          <span class="hero__title-line hero__title-line--highlight" v-reveal="{ effect: 'fade-up', delay: 320, duration: 850 }">Story Only You</span>
+          <span class="hero__title-line" v-reveal="{ effect: 'fade-up', delay: 440, duration: 850 }">Can Tell</span>
         </h1>
 
         <!-- Supporting Text -->
-        <p class="hero__description">
+        <p class="hero__description" v-reveal="{ effect: 'fade-up', delay: 560, duration: 850 }">
           Discover luxury fragrances, rare oils, and intimate lifestyle essentials — curated for the bold and the beautiful.
         </p>
 
@@ -40,6 +40,7 @@
           <NuxtLink
             to="/#shop"
             class="hero__btn hero__btn--primary"
+            v-reveal="{ effect: 'fly-in', delay: 680, duration: 850 }"
             @click="handleShopClick"
           >
             <span>Shop Fragrances</span>
@@ -53,6 +54,7 @@
           <NuxtLink
             to="/shop?cat=ADULT%20SECTION"
             class="hero__btn hero__btn--secondary"
+            v-reveal="{ effect: 'fly-in', delay: 800, duration: 850 }"
           >
             <span>Adult Section</span>
             <span class="badge-18" aria-label="Adult 18 plus">18+</span>
@@ -65,6 +67,7 @@
     <a
       href="#shop"
       class="hero__scroll"
+      v-reveal="{ effect: 'fade-up', delay: 920, duration: 850 }"
       @click="handleShopClick"
       aria-label="Scroll down to explore products"
     >
@@ -170,7 +173,6 @@ const handleShopClick = (e) => {
   align-items: center;
   text-align: center;
   position: relative;
-  animation: heroFadeUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* Soft ambient text scrim: keeps text crisp without darkening the whole photo */
@@ -185,17 +187,6 @@ const handleShopClick = (e) => {
   background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0) 72%);
   pointer-events: none;
   z-index: -1;
-}
-
-@keyframes heroFadeUp {
-  0% {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 /* ═══════════════════════════════════════════════════════════

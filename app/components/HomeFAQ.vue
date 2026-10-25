@@ -4,8 +4,8 @@
       <div class="faq__inner">
         <!-- Header -->
         <div class="faq__header">
-          <span class="faq__label">NEED HELP?</span>
-          <h2 class="faq__title">Frequently Asked<br />Questions</h2>
+          <span class="faq__label" v-reveal="{ effect: 'blur', delay: 50 }">NEED HELP?</span>
+          <h2 class="faq__title" v-reveal="{ effect: 'slide-left', delay: 150, duration: 850 }">Frequently Asked<br />Questions</h2>
           <div class="faq__divider"></div>
         </div>
 
@@ -16,6 +16,7 @@
             :key="idx"
             class="faq__item"
             :class="{ 'faq__item--open': openIndex === idx }"
+            v-reveal="{ effect: 'fade-up', delay: idx * 100, duration: 800 }"
             @click="toggle(idx)"
           >
             <div class="faq__question">

@@ -2,7 +2,12 @@
   <section class="footer-features">
     <div class="container">
       <div class="footer-features__grid">
-        <div v-for="(item, idx) in footerFeatureList" :key="idx" class="footer-features__item">
+        <div
+          v-for="(item, idx) in footerFeatureList"
+          :key="idx"
+          class="footer-features__item"
+          v-reveal="{ effect: 'fade-up', delay: idx * 120, duration: 800 }"
+        >
           <div class="footer-features__icon-wrapper">
             <component :is="item.icon" class="footer-features__icon" />
           </div>

@@ -2,7 +2,7 @@
   <section v-if="advertSettings.videoAdvertEnabled" class="video-advert-section" id="product-video-display">
 
       <!-- Pure Cinema Video Stage — no controls, silent autoplay loop -->
-      <div class="video-display-card">
+      <div class="video-display-card" v-reveal="{ effect: 'scale', duration: 900 }">
         <div class="video-display-wrapper">
 
           <!-- Direct Video Upload (HTML5 Video) -->

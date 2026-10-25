@@ -357,3 +357,110 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+/* ═══════════════════════════════════════════════════════════════════
+   PREMIUM CINEMATIC SCROLL-TRIGGERED ANIMATIONS SYSTEM
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root {
+  --reveal-duration: 850ms;
+  --reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --reveal-delay: 0ms;
+}
+
+/* Base Initial States: Activated ONLY when JS and IntersectionObserver are verified */
+html.js-reveal-ready [data-reveal],
+html.js-reveal-ready .reveal-item {
+  opacity: 0;
+  transition-property: opacity, transform, filter;
+  transition-duration: var(--reveal-duration);
+  transition-timing-function: var(--reveal-ease);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform, filter;
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 1. Fade Up: Headings & Paragraphs float upward smoothly */
+html.js-reveal-ready [data-reveal="fade-up"],
+html.js-reveal-ready .reveal-fade-up {
+  transform: translate3d(0, 45px, 0);
+}
+
+/* 2. Slide In Left: Text & Content enter smoothly from the left */
+html.js-reveal-ready [data-reveal="slide-left"],
+html.js-reveal-ready .reveal-slide-left {
+  transform: translate3d(-60px, 0, 0);
+}
+
+/* 3. Slide In Right: Text & Content enter smoothly from the right */
+html.js-reveal-ready [data-reveal="slide-right"],
+html.js-reveal-ready .reveal-slide-right {
+  transform: translate3d(60px, 0, 0);
+}
+
+/* 4. Fly In: Selected elements travel from a distant position with subtle scale */
+html.js-reveal-ready [data-reveal="fly-in"],
+html.js-reveal-ready .reveal-fly-in {
+  transform: translate3d(0, 55px, 0) scale(0.94);
+}
+
+/* 5. Blur to Clear: Text starts slightly blurred & softly sharpens */
+html.js-reveal-ready [data-reveal="blur-to-clear"],
+html.js-reveal-ready [data-reveal="blur"],
+html.js-reveal-ready .reveal-blur {
+  transform: translate3d(0, 25px, 0);
+  filter: blur(10px);
+}
+
+/* 6. Scale Reveal: Selected cards & visual imagery smoothly expand */
+html.js-reveal-ready [data-reveal="scale"],
+html.js-reveal-ready [data-reveal="scale-reveal"],
+html.js-reveal-ready .reveal-scale {
+  transform: scale(0.90) translate3d(0, 20px, 0);
+}
+
+/* Active Revealed State: Cinematic transition into resting position */
+html.js-reveal-ready [data-reveal].is-revealed,
+html.js-reveal-ready .reveal-item.is-revealed {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) scale(1) !important;
+  filter: blur(0) !important;
+}
+
+/* Clean up will-change after transition completes to preserve GPU memory */
+html.js-reveal-ready [data-reveal].is-revealed,
+html.js-reveal-ready .reveal-item.is-revealed {
+  will-change: auto;
+}
+
+/* Stagger Delay Helper Classes */
+.delay-50  { --reveal-delay: 50ms !important; }
+.delay-100 { --reveal-delay: 100ms !important; }
+.delay-150 { --reveal-delay: 150ms !important; }
+.delay-200 { --reveal-delay: 200ms !important; }
+.delay-250 { --reveal-delay: 250ms !important; }
+.delay-300 { --reveal-delay: 300ms !important; }
+.delay-350 { --reveal-delay: 350ms !important; }
+.delay-400 { --reveal-delay: 400ms !important; }
+.delay-450 { --reveal-delay: 450ms !important; }
+.delay-500 { --reveal-delay: 500ms !important; }
+.delay-600 { --reveal-delay: 600ms !important; }
+.delay-700 { --reveal-delay: 700ms !important; }
+.delay-800 { --reveal-delay: 800ms !important; }
+
+/* Duration Overrides */
+.duration-700  { --reveal-duration: 700ms !important; }
+.duration-850  { --reveal-duration: 850ms !important; }
+.duration-1000 { --reveal-duration: 1000ms !important; }
+
+/* Accessibility: Respect Reduced-Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+  html.js-reveal-ready [data-reveal],
+  html.js-reveal-ready .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}
+

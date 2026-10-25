@@ -2,10 +2,10 @@
   <section class="home-about">
     <div class="home-about__wrapper">
       <!-- Left Visual Side -->
-      <div class="home-about__visual">
+      <div class="home-about__visual" v-reveal="{ effect: 'slide-left', duration: 900 }">
         <img src="/hero_fragrances.jpg" alt="About TZORAH EMPORIUM" class="home-about__img" />
         <div class="home-about__overlay"></div>
-        <div class="home-about__badge">
+        <div class="home-about__badge" v-reveal="{ effect: 'scale', delay: 250, duration: 800 }">
           <span class="home-about__badge-sub">CURATED LUXURY</span>
           <span class="home-about__badge-main">EST. 2018</span>
         </div>
@@ -16,19 +16,19 @@
 
       <!-- Right Content Side -->
       <div class="home-about__content">
-        <span class="home-about__eyebrow">ABOUT TZORAH EMPORIUM &bull; EST. 2018</span>
-        <h2 class="home-about__title">The Alchemy of Scents, Oils &amp; Personal Luxuries</h2>
+        <span class="home-about__eyebrow" v-reveal="{ effect: 'blur', delay: 50 }">ABOUT TZORAH EMPORIUM &bull; EST. 2018</span>
+        <h2 class="home-about__title" v-reveal="{ effect: 'slide-right', delay: 150, duration: 850 }">The Alchemy of Scents, Oils &amp; Personal Luxuries</h2>
         <div class="home-about__divider"></div>
-        <p class="home-about__lead">
+        <p class="home-about__lead" v-reveal="{ effect: 'fade-up', delay: 250, duration: 850 }">
           TZORAH EMPORIUM was established in 2018 on the belief that scent, self-care, and personal intimacy are profound art forms.
         </p>
-        <p class="home-about__desc">
+        <p class="home-about__desc" v-reveal="{ effect: 'fade-up', delay: 350, duration: 850 }">
           We bring together pure grade-A USA perfume oils, Middle eastern perfumes, authentic designer fragrances, pure steam-distilled botanicals, candlecraft supplies, pet body care, and discreet private adult wellness — all unified by an uncompromising devotion to purity, authenticity, and discretion.
         </p>
 
         <!-- 4 Core Principles -->
         <div class="home-about__pillars">
-          <div class="home-about__pillar">
+          <div class="home-about__pillar" v-reveal="{ effect: 'fade-up', delay: 100, duration: 800 }">
             <div class="home-about__pillar-icon">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
@@ -41,7 +41,7 @@
             </div>
           </div>
 
-          <div class="home-about__pillar">
+          <div class="home-about__pillar" v-reveal="{ effect: 'fade-up', delay: 200, duration: 800 }">
             <div class="home-about__pillar-icon">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
@@ -53,7 +53,7 @@
             </div>
           </div>
 
-          <div class="home-about__pillar">
+          <div class="home-about__pillar" v-reveal="{ effect: 'fade-up', delay: 300, duration: 800 }">
             <div class="home-about__pillar-icon">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
@@ -66,7 +66,7 @@
             </div>
           </div>
 
-          <div class="home-about__pillar">
+          <div class="home-about__pillar" v-reveal="{ effect: 'fade-up', delay: 400, duration: 800 }">
             <div class="home-about__pillar-icon">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10"></circle>
@@ -81,7 +81,7 @@
         </div>
 
         <!-- Call to Actions -->
-        <div class="home-about__actions">
+        <div class="home-about__actions" v-reveal="{ effect: 'fly-in', delay: 450, duration: 850 }">
           <NuxtLink to="/about" class="btn btn-primary">READ OUR FULL STORY &rarr;</NuxtLink>
           <NuxtLink to="/shop" class="btn btn-outline">EXPLORE CATALOGUE</NuxtLink>
         </div>

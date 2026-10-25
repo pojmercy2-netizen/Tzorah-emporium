@@ -3,8 +3,8 @@
     <div class="container">
       <!-- Section Header -->
       <div class="section-header">
-        <h2 class="section-title">TZORAH EMPORIUM ESSENTIALS</h2>
-        <NuxtLink to="/shop" class="section-link hover-underline">
+        <h2 class="section-title" v-reveal="{ effect: 'slide-left', duration: 850 }">TZORAH EMPORIUM ESSENTIALS</h2>
+        <NuxtLink to="/shop" class="section-link hover-underline" v-reveal="{ effect: 'slide-right', duration: 850 }">
           VIEW ALL PRODUCTS
           <svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -15,7 +15,12 @@
       
       <!-- Product Grid (Always displays 8 items) -->
       <div class="product-grid">
-        <div v-for="product in displayProducts" :key="product.id" class="product-card">
+        <div
+          v-for="(product, pIdx) in displayProducts"
+          :key="product.id"
+          class="product-card"
+          v-reveal="{ effect: 'scale', delay: (pIdx % 4) * 120, duration: 800 }"
+        >
           <div class="product-card__image-container">
             <img :src="product.image" :alt="product.name" class="product-card__img" />
             

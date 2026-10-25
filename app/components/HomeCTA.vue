@@ -1,23 +1,23 @@
 <template>
   <section class="home-cta">
-    <div class="home-cta__bg">
+    <div class="home-cta__bg" v-reveal="{ effect: 'scale', duration: 1000 }">
       <img src="/images/cta_elevate_bg.jpg" alt="TZORAH EMPORIUM Private Collection" class="home-cta__bg-img" />
       <div class="home-cta__overlay"></div>
     </div>
     <div class="container home-cta__container">
       <div class="home-cta__content">
-        <span class="home-cta__label">EXCLUSIVE APOTHECARY & BOUDOIR</span>
-        <h2 class="home-cta__title">ELEVATE YOUR<br />SENSES.</h2>
+        <span class="home-cta__label" v-reveal="{ effect: 'blur', delay: 100 }">EXCLUSIVE APOTHECARY & BOUDOIR</span>
+        <h2 class="home-cta__title" v-reveal="{ effect: 'fade-up', delay: 200, duration: 850 }">ELEVATE YOUR<br />SENSES.</h2>
         <div class="home-cta__divider"></div>
-        <p class="home-cta__desc">
+        <p class="home-cta__desc" v-reveal="{ effect: 'fade-up', delay: 320, duration: 850 }">
           From concentrated USA perfume oils and Middle Eastern attars to organic candlecraft and discreet luxury intimates — experience formulations built for sensory ecstasy.
         </p>
         <div class="home-cta__actions">
-          <NuxtLink to="/shop" class="btn btn-primary home-cta__btn">SHOP ALL PRODUCTS</NuxtLink>
-          <NuxtLink to="/shop?cat=ADULT%20SECTION" class="btn btn-secondary home-cta__btn">ADULT BOUDOIR (18+)</NuxtLink>
+          <NuxtLink to="/shop" class="btn btn-primary home-cta__btn" v-reveal="{ effect: 'fly-in', delay: 440, duration: 850 }">SHOP ALL PRODUCTS</NuxtLink>
+          <NuxtLink to="/shop?cat=ADULT%20SECTION" class="btn btn-secondary home-cta__btn" v-reveal="{ effect: 'fly-in', delay: 560, duration: 850 }">ADULT BOUDOIR (18+)</NuxtLink>
         </div>
         <!-- Trust badges -->
-        <div class="home-cta__trust">
+        <div class="home-cta__trust" v-reveal="{ effect: 'fade-up', delay: 680, duration: 850 }">
           <span class="home-cta__trust-item">
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>

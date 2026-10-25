@@ -3,16 +3,16 @@
     <div class="container">
       <!-- Section Header -->
       <div class="home-delivery__header">
-        <span class="home-delivery__eyebrow">NATIONWIDE DISPATCH &amp; LOGISTICS</span>
-        <h2 class="home-delivery__title">DELIVERY INFORMATION &mdash; TZORAH&rsquo;S EMPORIUM</h2>
-        <p class="home-delivery__sub">We deliver within Port Harcourt and to other locations across Nigeria.</p>
+        <span class="home-delivery__eyebrow" v-reveal="{ effect: 'blur', delay: 50 }">NATIONWIDE DISPATCH &amp; LOGISTICS</span>
+        <h2 class="home-delivery__title" v-reveal="{ effect: 'fade-up', delay: 150 }">DELIVERY INFORMATION &mdash; TZORAH&rsquo;S EMPORIUM</h2>
+        <p class="home-delivery__sub" v-reveal="{ effect: 'fade-up', delay: 250 }">We deliver within Port Harcourt and to other locations across Nigeria.</p>
         <div class="home-delivery__divider"></div>
       </div>
 
       <!-- 4 Delivery Zones Grid (desktop) -->
       <div class="home-delivery__grid">
         <!-- Zone 1 -->
-        <div class="home-delivery__card">
+        <div class="home-delivery__card" v-reveal="{ effect: 'slide-left', delay: 100, duration: 850 }">
           <div class="home-delivery__icon-wrap">
             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"></circle>
@@ -29,7 +29,7 @@
         </div>
 
         <!-- Zone 2 -->
-        <div class="home-delivery__card">
+        <div class="home-delivery__card" v-reveal="{ effect: 'slide-left', delay: 220, duration: 850 }">
           <div class="home-delivery__icon-wrap">
             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
@@ -46,7 +46,7 @@
         </div>
 
         <!-- Zone 3 -->
-        <div class="home-delivery__card">
+        <div class="home-delivery__card" v-reveal="{ effect: 'slide-right', delay: 100, duration: 850 }">
           <div class="home-delivery__icon-wrap">
             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
               <rect x="1" y="3" width="15" height="13"></rect>
@@ -65,7 +65,7 @@
         </div>
 
         <!-- Zone 4 -->
-        <div class="home-delivery__card">
+        <div class="home-delivery__card" v-reveal="{ effect: 'slide-right', delay: 220, duration: 850 }">
           <div class="home-delivery__icon-wrap">
             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"></circle>
@@ -84,7 +84,7 @@
       </div>
 
       <!-- Single unified card (mobile only) -->
-      <div class="home-delivery__unified-card">
+      <div class="home-delivery__unified-card" v-reveal="{ effect: 'fade-up', duration: 800 }">
         <div class="home-delivery__unified-zone">
           <div class="home-delivery__unified-icon">
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
@@ -136,7 +136,7 @@
       </div>
 
       <!-- Please Note Disclaimer Box -->
-      <div class="home-delivery__notes">
+      <div class="home-delivery__notes" v-reveal="{ effect: 'fly-in', delay: 200, duration: 850 }">
         <div class="home-delivery__notes-head">
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
             <circle cx="12" cy="12" r="10"></circle>

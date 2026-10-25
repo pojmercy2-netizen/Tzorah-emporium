@@ -3,7 +3,7 @@
     <div class="container footer__container">
       <div class="footer__grid">
         <!-- Brand Info Column -->
-        <div class="footer__col footer__col--brand">
+        <div class="footer__col footer__col--brand" v-reveal="{ effect: 'fade-up', delay: 50, duration: 800 }">
           <div class="footer__brand-wrap">
             <img src="/logo.png" alt="TZORAH EMPORIUM Logo" class="footer__logo" />
             <span class="footer__est-badge">EST. 2018</span>
@@ -30,7 +30,7 @@
         </div>
 
         <!-- Shop Links Column -->
-        <div class="footer__col">
+        <div class="footer__col" v-reveal="{ effect: 'fade-up', delay: 150, duration: 800 }">
           <h4 class="footer__col-title">DEPARTMENTS</h4>
           <ul class="footer__links">
             <li><NuxtLink to="/shop" class="footer__link hover-underline">All Products</NuxtLink></li>
@@ -44,7 +44,7 @@
         </div>
 
         <!-- Company Links Column -->
-        <div class="footer__col">
+        <div class="footer__col" v-reveal="{ effect: 'fade-up', delay: 250, duration: 800 }">
           <h4 class="footer__col-title">COMPANY</h4>
           <ul class="footer__links">
             <li><NuxtLink to="/about" class="footer__link hover-underline">About Us</NuxtLink></li>
@@ -55,7 +55,7 @@
         </div>
 
         <!-- Customer Care Links Column -->
-        <div class="footer__col">
+        <div class="footer__col" v-reveal="{ effect: 'fade-up', delay: 350, duration: 800 }">
           <h4 class="footer__col-title">CUSTOMER CARE</h4>
           <ul class="footer__links">
             <li><NuxtLink to="/delivery" class="footer__link hover-underline">Shipping &amp; Delivery</NuxtLink></li>
@@ -67,7 +67,7 @@
         </div>
 
         <!-- Newsletter Column -->
-        <div class="footer__col footer__col--newsletter">
+        <div class="footer__col footer__col--newsletter" v-reveal="{ effect: 'fade-up', delay: 450, duration: 800 }">
           <h4 class="footer__col-title">NEWSLETTER</h4>
           <p class="footer__newsletter-text">
             Join for exclusive offers and early access.
@@ -91,7 +91,7 @@
       </div>
 
       <!-- Footer Bottom -->
-      <div class="footer__bottom">
+      <div class="footer__bottom" v-reveal="{ effect: 'fade-up', delay: 200, duration: 800 }">
         <p class="footer__copyright">
           &copy; 2018 {{ storeSettings.storeName || 'TZORAH EMPORIUM' }}. All rights reserved.
         </p>

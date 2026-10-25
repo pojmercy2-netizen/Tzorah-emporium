@@ -2,7 +2,12 @@
   <section class="features">
     <div class="container">
       <div class="features__grid">
-        <div v-for="(feature, idx) in featureList" :key="idx" class="features__item">
+        <div
+          v-for="(feature, idx) in featureList"
+          :key="idx"
+          class="features__item"
+          v-reveal="{ effect: 'fade-up', delay: idx * 120, duration: 800 }"
+        >
           <div class="features__icon-wrapper">
             <!-- Render custom SVG dynamically based on feature key -->
             <component :is="feature.icon" class="features__icon" />

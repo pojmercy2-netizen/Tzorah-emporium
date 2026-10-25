@@ -4,10 +4,10 @@
       
       <!-- Section Header -->
       <div class="contact__header text-center">
-        <span class="contact__label">CONCIERGE & SUPPORT</span>
-        <h2 class="contact__title">We'd Love To Hear From You</h2>
+        <span class="contact__label" v-reveal="{ effect: 'blur', delay: 50 }">CONCIERGE & SUPPORT</span>
+        <h2 class="contact__title" v-reveal="{ effect: 'fade-up', delay: 150, duration: 850 }">We'd Love To Hear From You</h2>
         <div class="contact__divider"></div>
-        <p class="contact__desc">
+        <p class="contact__desc" v-reveal="{ effect: 'fade-up', delay: 250, duration: 850 }">
           Whether you have an inquiry about pure Grade-A perfume oils, rare attars, bespoke formulation blends, or discreet order fulfillment — our concierge is at your service.
         </p>
       </div>
@@ -16,7 +16,7 @@
       <div class="contact__cards-grid">
         
         <!-- Email Support Card -->
-        <a :href="`mailto:${storeSettings.supportEmail || 'concierge@tzorahemporium.com'}`" class="contact-card">
+        <a :href="`mailto:${storeSettings.supportEmail || 'concierge@tzorahemporium.com'}`" class="contact-card" v-reveal="{ effect: 'fly-in', delay: 100, duration: 850 }">
           <div class="contact-card__icon-wrap">
             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
@@ -32,7 +32,7 @@
         </a>
 
         <!-- Telephone Hotline Card -->
-        <a :href="`tel:${storeSettings.telephone || ''}`" class="contact-card">
+        <a :href="`tel:${storeSettings.telephone || ''}`" class="contact-card" v-reveal="{ effect: 'fly-in', delay: 220, duration: 850 }">
           <div class="contact-card__icon-wrap">
             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.54a16 16 0 0 0 6.55 6.55l.95-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
@@ -53,6 +53,7 @@
           target="_blank"
           rel="noopener"
           class="contact-card contact-card--highlight"
+          v-reveal="{ effect: 'fly-in', delay: 340, duration: 850 }"
         >
           <div class="contact-card__icon-wrap">
             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -66,7 +67,7 @@
         </a>
 
         <!-- Address / Logistics Card -->
-        <div class="contact-card">
+        <div class="contact-card" v-reveal="{ effect: 'fly-in', delay: 460, duration: 850 }">
           <div class="contact-card__icon-wrap">
             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>

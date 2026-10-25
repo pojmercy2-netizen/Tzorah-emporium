@@ -1,10 +1,11 @@
 import { defineProdDiagnostics } from 'nostics';
 import { ansiFormatter } from 'nostics/formatters/ansi';
-import { getCurrentScope, ref, watchEffect, getCurrentInstance, onBeforeUnmount, onDeactivated, onActivated, shallowReactive, reactive, effectScope, hasInjectionContext, inject, createApp, provide, onErrorCaptured, onServerPrefetch, unref, createVNode, resolveDynamicComponent, defineAsyncComponent, mergeProps, withCtx, toRef, computed, isRef, defineComponent, shallowRef, h, customRef, isVNode, createCommentVNode, isReadonly, Suspense, nextTick, Fragment, useSSRContext, isShallow, isReactive, toRaw } from 'vue';
+import { getCurrentScope, ref, watchEffect, getCurrentInstance, onBeforeUnmount, onDeactivated, onActivated, shallowReactive, reactive, effectScope, hasInjectionContext, inject, toRef, createApp, provide, onErrorCaptured, onServerPrefetch, unref, createVNode, resolveDynamicComponent, defineAsyncComponent, mergeProps, withCtx, computed, isRef, defineComponent, shallowRef, h, customRef, isVNode, createCommentVNode, resolveComponent, isReadonly, createElementBlock, cloneVNode, toValue, Suspense, nextTick, Fragment, useSSRContext, isShallow, isReactive, toRaw, queuePostFlushCb } from 'vue';
 import { walkResolver } from 'unhead/utils';
 import { i as injectHead$1, V as VueResolver, h as headSymbol, b as baseURL } from '../routes/renderer.mjs';
-import { $ as $fetch, c as createError, t as klona, v as defu, w as getRequestHeader, x as isEqual, y as hasProtocol, p as joinURL, z as setCookie, f as getCookie, A as deleteCookie, B as withQuery, C as sanitizeStatusCode, D as parseURL, i as encodePath, E as decodePath, F as isScriptProtocol } from '../_/nitro.mjs';
-import { useRoute, RouterView, START_LOCATION, createMemoryHistory, createRouter } from 'vue-router';
+import { c as createError, t as hasProtocol, p as joinURL, w as withQuery, v as sanitizeStatusCode, x as parseURL, i as encodePath, y as decodePath, z as isScriptProtocol, $ as $fetch, A as defu, B as klona, C as getRequestHeader, D as isEqual, E as setCookie, f as getCookie, F as deleteCookie, G as parseQuery, H as withTrailingSlash, I as withoutTrailingSlash } from '../_/nitro.mjs';
+import { START_LOCATION, useRoute as useRoute$1, RouterView, createMemoryHistory, createRouter } from 'vue-router';
+import { isPlainObject } from '@vue/shared';
 import { ssrRenderSuspense, ssrRenderComponent, ssrRenderVNode, ssrRenderAttrs } from 'vue/server-renderer';
 
 function useHead(input, options = {}) {
@@ -365,6 +366,7 @@ var appDiagnostics = /* #__PURE__ */ defineProdDiagnostics({
 var nuxtLinkDefaults = {
 	"componentName": "NuxtLink"};
 var asyncDataDefaults = { "deep": false };
+var fetchDefaults = {};
 //#endregion
 //#region node_modules/nuxt/dist/app/nuxt.js
 function getNuxtAppCtx(id = "nuxt-app") {
@@ -541,88 +543,6 @@ function useHead$1(input, options = {}) {
 	});
 }
 
-//#region virtual:nuxt:node_modules%2F.cache%2Fnuxt%2F.nuxt%2Ffetch.mjs
-if (!globalThis.$fetch) globalThis.$fetch = $fetch.create({ baseURL: baseURL() });
-var $fetch$1 = globalThis.$fetch;
-//#endregion
-//#region node_modules/nuxt/dist/app/diagnostics/state.js
-/**
-* E7xxx
-* Payload / state / cookie runtime diagnostics.
-*/
-var stateDiagnostics = /* #__PURE__ */ defineProdDiagnostics({
-	docsBase,
-	reporters: prodReporters
-});
-
-function endIndex(str, min, len) {
-	const index = str.indexOf(";", min);
-	return index === -1 ? len : index;
-}
-function eqIndex(str, min, max) {
-	const index = str.indexOf("=", min);
-	return index < max ? index : -1;
-}
-function valueSlice(str, min, max) {
-	if (min === max) return "";
-	let start = min;
-	let end = max;
-	do {
-		const code = str.charCodeAt(start);
-		if (code !== 32 && code !== 9) break;
-	} while (++start < end);
-	while (end > start) {
-		const code = str.charCodeAt(end - 1);
-		if (code !== 32 && code !== 9) break;
-		end--;
-	}
-	return str.slice(start, end);
-}
-const NullObject = /* @__PURE__ */ (() => {
-	const C = function() {};
-	C.prototype = Object.create(null);
-	return C;
-})();
-function parse(str, options) {
-	const obj = new NullObject();
-	const len = str.length;
-	if (len < 2) return obj;
-	const dec = options?.decode || decode;
-	const allowMultiple = options?.allowMultiple || false;
-	let index = 0;
-	do {
-		const eqIdx = eqIndex(str, index, len);
-		if (eqIdx === -1) break;
-		const endIdx = endIndex(str, index, len);
-		if (eqIdx > endIdx) {
-			index = str.lastIndexOf(";", eqIdx - 1) + 1;
-			continue;
-		}
-		const key = valueSlice(str, index, eqIdx);
-		if (options?.filter && !options.filter(key)) {
-			index = endIdx + 1;
-			continue;
-		}
-		const val = dec(valueSlice(str, eqIdx + 1, endIdx));
-		if (allowMultiple) {
-			const existing = obj[key];
-			if (existing === void 0) obj[key] = val;
-			else if (Array.isArray(existing)) existing.push(val);
-			else obj[key] = [existing, val];
-		} else if (obj[key] === void 0) obj[key] = val;
-		index = endIdx + 1;
-	} while (index < len);
-	return obj;
-}
-function decode(str) {
-	if (!str.includes("%")) return str;
-	try {
-		return decodeURIComponent(str);
-	} catch {
-		return str;
-	}
-}
-
 //#region node_modules/nuxt/dist/app/components/injections.js
 var LayoutMetaSymbol = Symbol("layout-meta");
 var LayoutSymbol = Symbol("layout");
@@ -640,7 +560,7 @@ var navigationDiagnostics = /* #__PURE__ */ defineProdDiagnostics({
 //#endregion
 //#region node_modules/nuxt/dist/app/composables/router.js
 /** @since 3.0.0 */
-var useRouter$1 = () => {
+var useRouter = () => {
 	return useNuxtApp()?.$router;
 };
 /**
@@ -658,7 +578,7 @@ function isScopeWithinInstance(instance) {
 	return false;
 }
 /** @since 3.0.0 */
-var useRoute$2 = (() => {
+var useRoute = (() => {
 	if (hasInjectionContext()) {
 		const instance = getCurrentInstance();
 		if (!instance || isScopeWithinInstance(instance)) return inject(PageRouteSymbol, useNuxtApp()._route);
@@ -702,7 +622,7 @@ function encodeForHtmlAttr(value) {
 */
 var navigateTo = (to, options) => {
 	to ||= "/";
-	const toPath = typeof to === "string" ? to : "path" in to ? resolveRouteObject(to) : useRouter$1().resolve(to).href;
+	const toPath = typeof to === "string" ? to : "path" in to ? resolveRouteObject(to) : useRouter().resolve(to).href;
 	const isExternalHost = hasProtocol(toPath, { acceptRelative: true });
 	const isExternal = options?.external || isExternalHost;
 	if (isExternal) {
@@ -714,7 +634,7 @@ var navigateTo = (to, options) => {
 		});
 	}
 	const inMiddleware = isProcessingMiddleware();
-	const router = useRouter$1();
+	const router = useRouter();
 	const nuxtApp = useNuxtApp();
 	if (nuxtApp.ssrContext) {
 		const fullPath = typeof to === "string" || isExternal ? toPath : router.resolve(to).fullPath || "/";
@@ -820,7 +740,259 @@ var createError$1 = (error) => {
 	});
 	return nuxtError;
 };
+
+//#region virtual:nuxt:node_modules%2F.cache%2Fnuxt%2F.nuxt%2Ffetch.mjs
+if (!globalThis.$fetch) globalThis.$fetch = $fetch.create({ baseURL: baseURL() });
+var $fetch$1$2 = globalThis.$fetch;
 //#endregion
+//#region node_modules/nuxt/dist/app/diagnostics/state.js
+/**
+* E7xxx
+* Payload / state / cookie runtime diagnostics.
+*/
+var stateDiagnostics = /* #__PURE__ */ defineProdDiagnostics({
+	docsBase,
+	reporters: prodReporters
+});
+
+//#region node_modules/nuxt/dist/app/components/utils.js
+/**
+* Internal utility
+* @private
+*/
+var _wrapInTransition = (props, children) => {
+	return { default: () => children.default?.() };
+};
+var ROUTE_KEY_PARENTHESES_RE$1 = /(:\w+)\([^)]+\)/g;
+var ROUTE_KEY_SYMBOLS_RE$1 = /(:\w+)[?+*]/g;
+var ROUTE_KEY_NORMAL_RE$1 = /:\w+/g;
+function generateRouteKey$1(route) {
+	const source = route?.meta.key ?? route.path.replace(ROUTE_KEY_PARENTHESES_RE$1, "$1").replace(ROUTE_KEY_SYMBOLS_RE$1, "$1").replace(ROUTE_KEY_NORMAL_RE$1, (r) => route.params[r.slice(1)]?.toString() || "");
+	return typeof source === "function" ? source(route) : source;
+}
+/**
+* Utility used within router guards
+* return true if the route has been changed with a page change during navigation
+*/
+function isChangingPage(to, from) {
+	if (to === from || from === START_LOCATION) return false;
+	if (generateRouteKey$1(to) !== generateRouteKey$1(from)) return true;
+	if (to.matched.every((comp, index) => comp.components && comp.components.default === from.matched[index]?.components?.default)) return false;
+	return true;
+}
+var VALID_TAG_RE = /^[a-z][a-z0-9-]*$/i;
+/** Return `tag` if it is a safe HTML tag name, otherwise `fallback`. */
+function sanitizeTag(tag, fallback) {
+	return tag && VALID_TAG_RE.test(tag) ? tag : fallback;
+}
+function toArray$1(value) {
+	return Array.isArray(value) ? value : [value];
+}
+/**
+* Internal utility
+* @private
+*/
+function _mergeTransitionProps(routeProps) {
+	const _props = [];
+	for (const prop of routeProps) {
+		if (!prop) continue;
+		_props.push({
+			...prop,
+			onAfterLeave: prop.onAfterLeave ? toArray$1(prop.onAfterLeave) : void 0,
+			onBeforeLeave: prop.onBeforeLeave ? toArray$1(prop.onBeforeLeave) : void 0
+		});
+	}
+	return defu(..._props);
+}
+
+//#region src/index.ts
+/**
+* Compute the 64-bit FNV-1a hash of a string as two 32-bit lanes.
+*
+* This is the fast core: no BigInt, no allocations, plain `Math.imul`-free
+* 32-bit arithmetic. Prefer {@link fnv1a64Hex} or {@link fnv1a64Base36} for a
+* usable key; use this directly only when you want to avoid string formatting.
+*
+* The hash is computed over UTF-16 code units (`str.charCodeAt(i)`), not UTF-8
+* bytes. For ASCII input this matches a canonical FNV-1a-64; for non-ASCII it
+* does not. See the README for details.
+*
+* @param str - The string to hash.
+* @returns The `{ high, low }` 32-bit lanes of the 64-bit hash.
+*/
+function fnv1a64(str) {
+	let low = 2216829733;
+	let high = 3421674724;
+	for (let i = 0; i < str.length; i++) {
+		low ^= str.charCodeAt(i);
+		const lowByLow = (low & 65535) * 435;
+		const highOfLow = (low >>> 16) * 435;
+		const highByHigh = (high & 65535) * 435 + ((high >>> 16) * 435 << 16);
+		const carry = (lowByLow >>> 16) + highOfLow;
+		high = highByHigh + (carry >>> 16) + low * 256 >>> 0;
+		low = (lowByLow & 65535 | (carry & 65535) << 16) >>> 0;
+	}
+	return {
+		high: high >>> 0,
+		low: low >>> 0
+	};
+}
+/**
+* Compute the 64-bit FNV-1a hash of a string as a `bigint`.
+*
+* Ergonomic and comparable, at the cost of composing the two lanes into a
+* `bigint`. For a compact string key, prefer {@link fnv1a64Base36}.
+*
+* @param str - The string to hash.
+* @returns The 64-bit hash as an unsigned `bigint`.
+*/
+function fnv1a64BigInt(str) {
+	const { high, low } = fnv1a64(str);
+	return BigInt(high) << 32n | BigInt(low);
+}
+/**
+* Compute the 64-bit FNV-1a hash of a string as a base36 string.
+*
+* This is the shortest textual form (up to 13 characters) and is ideal for
+* cache keys. The length varies with the value; it is not zero-padded. Equal
+* inputs always produce identical strings.
+*
+* @param str - The string to hash.
+* @returns A base36 string of the 64-bit hash.
+*/
+function fnv1a64Base36(str) {
+	return fnv1a64BigInt(str).toString(36);
+}
+
+function walk(input, seen) {
+	if (input === null) return "L";
+	let out, i = 0, keys = input, tmp = typeof input;
+	if (tmp !== "object") {
+		if (tmp === "number") return input - input === 0 ? "n" + input : "L";
+		if (tmp === "string") return "s" + input;
+		if (tmp === "bigint") return "n" + input;
+		if (tmp === "boolean") return input ? "T" : "F";
+		return;
+	}
+	let is_arr = Array.isArray(input);
+	if (!is_arr) {
+		if (input instanceof Date) return "d" + +input;
+		if (input instanceof RegExp) return "r" + input.source + input.flags;
+	}
+	tmp = seen.indexOf(input);
+	if (~tmp) return "~" + (tmp + 1);
+	if (typeof input.toJSON === "function" && !ArrayBuffer.isView(input)) {
+		input = input.toJSON();
+		if (input === null || typeof input !== "object") return walk(input, seen);
+		tmp = seen.indexOf(input);
+		if (~tmp) return "~" + (tmp + 1);
+		is_arr = Array.isArray(input);
+	}
+	seen.push(keys);
+	if (is_arr) {
+		for (out = "a"; i < input.length; out += (tmp = walk(input[i++], seen)) === undefined ? "L" : tmp);
+	} else if (input instanceof Set) {
+		out = "e";
+		for (let value of input) out += (tmp = walk(value, seen)) === undefined ? "L" : tmp;
+	} else if (input instanceof Map) {
+		keys = [...input.keys()];
+		if (keys.length > 1) keys.sort();
+		for (out = "o"; i < keys.length; i++) {
+			if ((tmp = walk(input.get(keys[i]), seen)) !== undefined) out += keys[i] + tmp;
+		}
+	} else if (input[Symbol.toStringTag] === undefined || ArrayBuffer.isView(input)) {
+		keys = Object.keys(input);
+		if (keys.length > 1) keys.sort();
+		for (out = "o"; i < keys.length; i++) {
+			if ((tmp = walk(input[keys[i]], seen)) !== undefined) out += keys[i] + tmp;
+		}
+	} else {
+		throw new Error("Unsupported value");
+	}
+	seen.pop();
+	return out;
+}
+/**
+* Canonicalize a value into a stable identity string. Two structurally-equal
+* inputs return the same id, regardless of key order.
+*
+* @example
+* ```ts
+* identify({ a: 1, b: 2 }) === identify({ b: 2, a: 1 }); // true
+* ```
+*/
+function identify(input) {
+	return walk(input, []) ?? "U";
+}
+
+function endIndex(str, min, len) {
+	const index = str.indexOf(";", min);
+	return index === -1 ? len : index;
+}
+function eqIndex(str, min, max) {
+	const index = str.indexOf("=", min);
+	return index < max ? index : -1;
+}
+function valueSlice(str, min, max) {
+	if (min === max) return "";
+	let start = min;
+	let end = max;
+	do {
+		const code = str.charCodeAt(start);
+		if (code !== 32 && code !== 9) break;
+	} while (++start < end);
+	while (end > start) {
+		const code = str.charCodeAt(end - 1);
+		if (code !== 32 && code !== 9) break;
+		end--;
+	}
+	return str.slice(start, end);
+}
+const NullObject = /* @__PURE__ */ (() => {
+	const C = function() {};
+	C.prototype = Object.create(null);
+	return C;
+})();
+function parse(str, options) {
+	const obj = new NullObject();
+	const len = str.length;
+	if (len < 2) return obj;
+	const dec = options?.decode || decode;
+	const allowMultiple = options?.allowMultiple || false;
+	let index = 0;
+	do {
+		const eqIdx = eqIndex(str, index, len);
+		if (eqIdx === -1) break;
+		const endIdx = endIndex(str, index, len);
+		if (eqIdx > endIdx) {
+			index = str.lastIndexOf(";", eqIdx - 1) + 1;
+			continue;
+		}
+		const key = valueSlice(str, index, eqIdx);
+		if (options?.filter && !options.filter(key)) {
+			index = endIdx + 1;
+			continue;
+		}
+		const val = dec(valueSlice(str, eqIdx + 1, endIdx));
+		if (allowMultiple) {
+			const existing = obj[key];
+			if (existing === void 0) obj[key] = val;
+			else if (Array.isArray(existing)) existing.push(val);
+			else obj[key] = [existing, val];
+		} else if (obj[key] === void 0) obj[key] = val;
+		index = endIdx + 1;
+	} while (index < len);
+	return obj;
+}
+function decode(str) {
+	if (!str.includes("%")) return str;
+	try {
+		return decodeURIComponent(str);
+	} catch {
+		return str;
+	}
+}
+
 //#region virtual:nuxt:node_modules%2F.cache%2Fnuxt%2F.nuxt%2Fglobal-polyfills.mjs
 if (!("global" in globalThis)) globalThis.global = globalThis;
 //#endregion
@@ -856,76 +1028,26 @@ var plugin$2 = defineNuxtPlugin({
 });
 //#endregion
 //#region node_modules/nuxt/dist/pages/runtime/utils.js
-var ROUTE_KEY_PARENTHESES_RE$1 = /(:\w+)\([^)]+\)/g;
-var ROUTE_KEY_SYMBOLS_RE$1 = /(:\w+)[?+*]/g;
-var ROUTE_KEY_NORMAL_RE$1 = /:\w+/g;
+var ROUTE_KEY_PARENTHESES_RE = /(:\w+)\([^)]+\)/g;
+var ROUTE_KEY_SYMBOLS_RE = /(:\w+)[?+*]/g;
+var ROUTE_KEY_NORMAL_RE = /:\w+/g;
 var interpolatePath = (route, match) => {
-	return match.path.replace(ROUTE_KEY_PARENTHESES_RE$1, "$1").replace(ROUTE_KEY_SYMBOLS_RE$1, "$1").replace(ROUTE_KEY_NORMAL_RE$1, (r) => route.params[r.slice(1)]?.toString() || "");
+	return match.path.replace(ROUTE_KEY_PARENTHESES_RE, "$1").replace(ROUTE_KEY_SYMBOLS_RE, "$1").replace(ROUTE_KEY_NORMAL_RE, (r) => route.params[r.slice(1)]?.toString() || "");
 };
-var generateRouteKey$1 = (routeProps, override) => {
+var generateRouteKey = (routeProps, override) => {
 	const matchedRoute = routeProps.route.matched.find((m) => m.components?.default === routeProps.Component.type);
 	const source = matchedRoute?.meta.key ?? (matchedRoute && interpolatePath(routeProps.route, matchedRoute));
 	return typeof source === "function" ? source(routeProps.route) : source;
 };
 /** @since 3.9.0 */
-function toArray$1(value) {
-	return Array.isArray(value) ? value : [value];
-}
-//#endregion
-//#region node_modules/nuxt/dist/app/components/utils.js
-/**
-* Internal utility
-* @private
-*/
-var _wrapInTransition = (props, children) => {
-	return { default: () => children.default?.() };
-};
-var ROUTE_KEY_PARENTHESES_RE = /(:\w+)\([^)]+\)/g;
-var ROUTE_KEY_SYMBOLS_RE = /(:\w+)[?+*]/g;
-var ROUTE_KEY_NORMAL_RE = /:\w+/g;
-function generateRouteKey(route) {
-	const source = route?.meta.key ?? route.path.replace(ROUTE_KEY_PARENTHESES_RE, "$1").replace(ROUTE_KEY_SYMBOLS_RE, "$1").replace(ROUTE_KEY_NORMAL_RE, (r) => route.params[r.slice(1)]?.toString() || "");
-	return typeof source === "function" ? source(route) : source;
-}
-/**
-* Utility used within router guards
-* return true if the route has been changed with a page change during navigation
-*/
-function isChangingPage(to, from) {
-	if (to === from || from === START_LOCATION) return false;
-	if (generateRouteKey(to) !== generateRouteKey(from)) return true;
-	if (to.matched.every((comp, index) => comp.components && comp.components.default === from.matched[index]?.components?.default)) return false;
-	return true;
-}
-var VALID_TAG_RE = /^[a-z][a-z0-9-]*$/i;
-/** Return `tag` if it is a safe HTML tag name, otherwise `fallback`. */
-function sanitizeTag(tag, fallback) {
-	return tag && VALID_TAG_RE.test(tag) ? tag : fallback;
-}
 function toArray(value) {
 	return Array.isArray(value) ? value : [value];
-}
-/**
-* Internal utility
-* @private
-*/
-function _mergeTransitionProps(routeProps) {
-	const _props = [];
-	for (const prop of routeProps) {
-		if (!prop) continue;
-		_props.push({
-			...prop,
-			onAfterLeave: prop.onAfterLeave ? toArray(prop.onAfterLeave) : void 0,
-			onBeforeLeave: prop.onBeforeLeave ? toArray(prop.onBeforeLeave) : void 0
-		});
-	}
-	return defu(..._props);
 }
 //#endregion
 //#region node_modules/nuxt/dist/pages/runtime/router.options.js
 var router_options_default = { scrollBehavior(to, from, savedPosition) {
 	const nuxtApp = useNuxtApp();
-	const router = useRouter$1();
+	const router = useRouter();
 	const hashScrollBehaviour = router.options?.scrollBehaviorType ?? "auto";
 	if (to.path.replace(/\/$/, "") === from.path.replace(/\/$/, "")) {
 		if (from.hash && !to.hash) return savedPosition ?? {
@@ -986,7 +1108,7 @@ Object.assign(Object.create(null), {});
 var pageIslandRoutes = Object.assign(Object.create(null), {});
 //#endregion
 //#region node_modules/nuxt/dist/pages/runtime/validate.js
-var middleware$1 = /* @__PURE__ */ defineNuxtRouteMiddleware(async (to) => {
+var middleware$1 = defineNuxtRouteMiddleware(async (to) => {
 	let __temp, __restore;
 	if (!to.meta?.validate) return;
 	const result = ([__temp, __restore] = executeAsync(() => Promise.resolve(to.meta.validate(to))), __temp = await __temp, __restore(), __temp);
@@ -1034,8 +1156,8 @@ function getRouteRules(arg) {
 //#region virtual:nuxt:node_modules%2F.cache%2Fnuxt%2F.nuxt%2Fmiddleware.mjs
 var globalMiddleware = [middleware$1, /* @__PURE__ */ defineNuxtRouteMiddleware((to) => {})];
 var namedMiddleware = {
-	"admin-auth": () => import('../build/admin-auth-DAQkvRzK.mjs'),
-	auth: () => import('../build/auth-BU_7otJf.mjs')
+	"admin-auth": () => import('../build/admin-auth-DMPQS08v.mjs'),
+	auth: () => import('../build/auth-DpiZLtC8.mjs')
 };
 //#endregion
 //#region app/pages/admin/collections/[gender].vue?macro=true
@@ -1071,7 +1193,7 @@ var virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Froutes_default = [
 			...__nuxt_page_meta$7 || {},
 			"middleware": "admin-auth"
 		},
-		component: () => import('../build/_gender_-Dwm31lgS.mjs')
+		component: () => import('../build/_gender_-C2BGNnwn.mjs')
 	},
 	{
 		name: "admin-analytics",
@@ -1080,7 +1202,7 @@ var virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Froutes_default = [
 			...__nuxt_page_meta$6 || {},
 			"middleware": "admin-auth"
 		},
-		component: () => import('../build/analytics-BYzzM5xU.mjs')
+		component: () => import('../build/analytics-BNEvkxet.mjs')
 	},
 	{
 		name: "admin-customers",
@@ -1089,7 +1211,7 @@ var virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Froutes_default = [
 			...__nuxt_page_meta$5 || {},
 			"middleware": "admin-auth"
 		},
-		component: () => import('../build/customers-CxJi5T8T.mjs')
+		component: () => import('../build/customers-n7Snj5OH.mjs')
 	},
 	{
 		name: "admin-dashboard",
@@ -1098,7 +1220,7 @@ var virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Froutes_default = [
 			...__nuxt_page_meta$4 || {},
 			"middleware": "admin-auth"
 		},
-		component: () => import('../build/dashboard-D5TUYWR1.mjs')
+		component: () => import('../build/dashboard-putUiQ_l.mjs')
 	},
 	{
 		name: "admin-orders",
@@ -1107,7 +1229,7 @@ var virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Froutes_default = [
 			...__nuxt_page_meta$3 || {},
 			"middleware": "admin-auth"
 		},
-		component: () => import('../build/orders-D0muP450.mjs')
+		component: () => import('../build/orders-BTKGhW7o.mjs')
 	},
 	{
 		name: "admin-products",
@@ -1116,7 +1238,7 @@ var virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Froutes_default = [
 			...__nuxt_page_meta$2 || {},
 			"middleware": "admin-auth"
 		},
-		component: () => import('../build/products-DwbRUEGS.mjs')
+		component: () => import('../build/products-DBmHg1Ln.mjs')
 	},
 	{
 		name: "admin-settings",
@@ -1125,59 +1247,59 @@ var virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Froutes_default = [
 			...__nuxt_page_meta$1 || {},
 			"middleware": "admin-auth"
 		},
-		component: () => import('../build/settings-gddjWgnz.mjs')
+		component: () => import('../build/settings-vpS8epSq.mjs')
 	},
 	{
 		name: "about",
 		path: "/about",
-		component: () => import('../build/about-C3SvY7I2.mjs')
+		component: () => import('../build/about-CtkSS6tN.mjs')
 	},
 	{
 		name: "admin",
 		path: "/admin",
 		meta: __nuxt_page_meta || {},
-		component: () => import('../build/admin-DEWnhLXc.mjs')
+		component: () => import('../build/admin-DCSWBv2I.mjs')
 	},
 	{
 		name: "cart",
 		path: "/cart",
-		component: () => import('../build/cart-D8zOkOL1.mjs')
+		component: () => import('../build/cart-DMgSUG62.mjs')
 	},
 	{
 		name: "checkout",
 		path: "/checkout",
-		component: () => import('../build/checkout-fW6jhvH1.mjs')
+		component: () => import('../build/checkout-Bzqqv5Ig.mjs')
 	},
 	{
 		name: "collection",
 		path: "/collection",
-		component: () => import('../build/collection-BHRxrM0Z.mjs')
+		component: () => import('../build/collection-BHdSMMqk.mjs')
 	},
 	{
 		name: "delivery",
 		path: "/delivery",
-		component: () => import('../build/delivery-D-RhSlcZ.mjs')
+		component: () => import('../build/delivery-CHKinX6A.mjs')
 	},
 	{
 		name: "journal",
 		path: "/journal",
-		component: () => import('../build/journal-BccHYYyI.mjs')
+		component: () => import('../build/journal-DYDm1fYo.mjs')
 	},
 	{
 		name: "profile",
 		path: "/profile",
 		meta: { "middleware": "auth" },
-		component: () => import('../build/profile-CHqO8lV3.mjs')
+		component: () => import('../build/profile-YNTfYiXe.mjs')
 	},
 	{
 		name: "shop",
 		path: "/shop",
-		component: () => import('../build/shop-B6Km78Bc.mjs')
+		component: () => import('../build/shop-R9hP1RKx.mjs')
 	},
 	{
 		name: "index",
 		path: "/",
-		component: () => import('../build/pages-Cjuptmee.mjs')
+		component: () => import('../build/pages-baA2xloQ.mjs')
 	}
 ];
 //#endregion
@@ -1227,10 +1349,10 @@ var plugin$1 = defineNuxtPlugin({
 			const lastTo = to.matched.at(-1)?.components?.default;
 			const lastFrom = from.matched.at(-1)?.components?.default;
 			if (lastTo === lastFrom) {
-				if (generateRouteKey$1({
+				if (generateRouteKey({
 					route: to,
 					Component: { type: lastTo }
-				}) === generateRouteKey$1({
+				}) === generateRouteKey({
 					route: from,
 					Component: { type: lastFrom }
 				})) syncCurrentRoute();
@@ -1248,7 +1370,7 @@ var plugin$1 = defineNuxtPlugin({
 			global: [],
 			named: {}
 		};
-		const error = /* @__PURE__ */ useError();
+		const error = useError();
 		const isServerPage = nuxtApp.ssrContext?.islandContext?.name?.startsWith("page_");
 		if (!nuxtApp.ssrContext?.islandContext || isServerPage) router.afterEach(async (to, _from, failure) => {
 			delete nuxtApp._processingMiddleware;
@@ -1278,7 +1400,7 @@ var plugin$1 = defineNuxtPlugin({
 				for (const component of to.matched) {
 					const componentMiddleware = component.meta.middleware;
 					if (!componentMiddleware) continue;
-					for (const entry of toArray$1(componentMiddleware)) middlewareEntries.add(entry);
+					for (const entry of toArray(componentMiddleware)) middlewareEntries.add(entry);
 				}
 				const routeRules = getRouteRules({ path: to.path });
 				if (routeRules.appMiddleware) for (const key in routeRules.appMiddleware) if (routeRules.appMiddleware[key]) middlewareEntries.add(key);
@@ -1372,19 +1494,662 @@ var reducers = [
 	["Ref", (data) => isRef(data) && data.value],
 	["Reactive", (data) => isReactive(data) && toRaw(data)]
 ];
+var plugin = /* @__PURE__ */ defineNuxtPlugin({
+	name: "nuxt:revive-payload:server",
+	setup() {
+		for (const [reducer, fn] of reducers) definePayloadReducer(reducer, fn);
+	}
+});
 //#endregion
-//#region virtual:nuxt:node_modules%2F.cache%2Fnuxt%2F.nuxt%2Fplugins.server.mjs
-var virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Fplugins_server_default = [
-	plugin$2,
-	plugin$1,
-	/* @__PURE__ */ defineNuxtPlugin({
-		name: "nuxt:revive-payload:server",
-		setup() {
-			for (const [reducer, fn] of reducers) definePayloadReducer(reducer, fn);
+//#region virtual:nuxt:node_modules%2F.cache%2Fnuxt%2F.nuxt%2Fcomponents.plugin.mjs
+var virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Fcomponents_plugin_default = defineNuxtPlugin({ name: "nuxt:global-components" });
+//#endregion
+//#region node_modules/nuxt/dist/app/utils/hash.js
+/**
+* Hash an arbitrary value into a short, stable string key.
+*
+* Values are serialized to a canonical, locale-independent representation
+* (equal structures hash equally regardless of key order or runtime locale),
+* then digested with a fast non-cryptographic hash. This is what `useFetch` and
+* `useAsyncData` use internally to derive their cache keys, so it is safe to use
+* for the same purpose in your own code.
+*
+* The digest is non-cryptographic and must not be used for integrity checks.
+*
+* @since 4.5.0
+*/
+function hashKey(value) {
+	return fnv1a64Base36(identify(value));
+}
+//#endregion
+//#region node_modules/nuxt/dist/app/utils/debounce-tick.js
+/**
+* Debounce an async function so that repeated calls within the same tick are
+* collapsed into a single call (plus a trailing call if arguments arrived
+* while the debounced call was still pending).
+*
+* Adapted from https://github.com/unjs/perfect-debounce with the timeout
+* replaced by Vue's post-flush callback queue.
+*/
+function debounceTick(fn, options = {}) {
+	let leadingValue;
+	let active = false;
+	let resolveList = [];
+	let currentPromise;
+	let trailingArgs;
+	const applyFn = (_this, args) => {
+		const promise = _applyPromised(fn, _this, args);
+		currentPromise = promise;
+		promise.finally(() => {
+			currentPromise = void 0;
+			if (trailingArgs && !active) {
+				const args = trailingArgs;
+				trailingArgs = void 0;
+				applyFn(_this, args);
+			}
+		});
+		return promise;
+	};
+	return function(...args) {
+		trailingArgs = args;
+		if (currentPromise) return currentPromise;
+		return new Promise((resolve) => {
+			const shouldCallNow = options.leading && !active;
+			if (!active) {
+				active = true;
+				queuePostFlushCb(() => {
+					active = false;
+					const flushArgs = trailingArgs ?? args;
+					trailingArgs = void 0;
+					const promise = options.leading ? leadingValue : applyFn(this, flushArgs);
+					for (const _resolve of resolveList) _resolve(promise);
+					resolveList = [];
+				});
+			}
+			if (shouldCallNow) {
+				leadingValue = applyFn(this, args);
+				resolve(leadingValue);
+			} else resolveList.push(resolve);
+		});
+	};
+}
+async function _applyPromised(fn, _this, args) {
+	return await fn.apply(_this, args);
+}
+defineComponent({
+	name: "ServerPlaceholder",
+	render() {
+		return createElementBlock("div");
+	}
+});
+//#endregion
+//#region node_modules/nuxt/dist/app/components/client-only.js
+var clientOnlySymbol = Symbol.for("nuxt:client-only");
+defineComponent({
+	name: "ClientOnly",
+	inheritAttrs: false,
+	props: [
+		"fallback",
+		"placeholder",
+		"placeholderTag",
+		"fallbackTag"
+	],
+	setup(props, { slots, attrs }) {
+		const mounted = shallowRef(false);
+		const vm = getCurrentInstance();
+		if (vm) vm._nuxtClientOnly = true;
+		provide(clientOnlySymbol, true);
+		return () => {
+			if (mounted.value) {
+				const vnodes = slots.default?.();
+				if (vnodes && vnodes.length === 1) return [cloneVNode(vnodes[0], attrs)];
+				return vnodes;
+			}
+			const slot = slots.fallback || slots.placeholder;
+			if (slot) return h(slot);
+			const fallbackStr = props.fallback || props.placeholder || "";
+			return createElementBlock(sanitizeTag(props.fallbackTag || props.placeholderTag, "span"), attrs, fallbackStr);
+		};
+	}
+});
+//#endregion
+//#region node_modules/nuxt/dist/compiler/runtime/index.js
+/**
+* Define a factory for a function that should be registered for automatic key injection.
+* @since 4.2.0
+* @param factory
+*/
+function defineKeyedFunctionFactory(factory) {
+	const placeholder = function() {
+		throw appDiagnostics.NUXT_E1007({ name: factory.name });
+	};
+	return Object.defineProperty(placeholder, "__nuxt_factory", {
+		enumerable: false,
+		get: () => factory.factory
+	});
+}
+//#endregion
+//#region node_modules/nuxt/dist/app/diagnostics/data.js
+/**
+* E3xxx
+* Data fetching (useFetch / useAsyncData) runtime diagnostics.
+*/
+var dataDiagnostics = /* #__PURE__ */ defineProdDiagnostics({
+	docsBase,
+	reporters: prodReporters
+});
+//#endregion
+//#region node_modules/nuxt/dist/app/composables/asyncData.js
+var createUseAsyncData = defineKeyedFunctionFactory({
+	name: "createUseAsyncData",
+	factory(options = {}) {
+		function useAsyncData(...args) {
+			const autoKey = typeof args[args.length - 1] === "string" ? args.pop() : void 0;
+			if (_isAutoKeyNeeded(args[0], args[1])) args.unshift(autoKey);
+			let [_key, _handler, opts = {}] = args;
+			const key = isRef(_key) || typeof _key === "function" ? computed(() => toValue(_key)) : { value: _key };
+			if (!key.value || typeof key.value !== "string") throw dataDiagnostics.NUXT_E3008();
+			if (typeof _handler !== "function") throw dataDiagnostics.NUXT_E3009();
+			const shouldFactoryOptionsOverride = typeof options === "function";
+			const nuxtApp = useNuxtApp();
+			const factoryOptions = shouldFactoryOptionsOverride ? options(opts) : options;
+			if (!shouldFactoryOptionsOverride) for (const key in factoryOptions) {
+				if (factoryOptions[key] === void 0) continue;
+				if (opts[key] !== void 0) continue;
+				opts[key] = factoryOptions[key];
+			}
+			opts.server ??= true;
+			opts.default ??= getDefault;
+			opts.getCachedData ??= getDefaultCachedData;
+			opts.lazy ??= false;
+			opts.immediate ??= true;
+			opts.deep ??= asyncDataDefaults.deep;
+			opts.dedupe ??= "cancel";
+			opts.enabled ??= true;
+			if (shouldFactoryOptionsOverride) for (const key in factoryOptions) {
+				if (factoryOptions[key] === void 0) continue;
+				opts[key] = factoryOptions[key];
+			}
+			nuxtApp._asyncData[key.value];
+			function createInitialFetch() {
+				const initialFetchOptions = {
+					cause: "initial",
+					dedupe: opts.dedupe
+				};
+				const existing = nuxtApp._asyncData[key.value];
+				if (!existing?._init) {
+					initialFetchOptions.cachedData = opts.getCachedData(key.value, nuxtApp, { cause: "initial" });
+					nuxtApp._asyncData[key.value] = buildAsyncData(nuxtApp, key.value, _handler, opts, initialFetchOptions.cachedData);
+					nuxtApp._asyncData[key.value]._initialCachedData = initialFetchOptions.cachedData;
+				} else if (nuxtApp._asyncDataPromises[key.value]) initialFetchOptions.cachedData = existing._initialCachedData;
+				return () => nuxtApp._asyncData[key.value].execute(initialFetchOptions);
+			}
+			const initialFetch = createInitialFetch();
+			const asyncData = nuxtApp._asyncData[key.value];
+			asyncData._deps++;
+			if (opts.server !== false && nuxtApp.payload.serverRendered && opts.immediate) {
+				const promise = initialFetch();
+				if (getCurrentInstance()) onServerPrefetch(() => promise);
+				else nuxtApp.hook("app:created", async () => {
+					await promise;
+				});
+			}
+			const asyncReturn = {
+				data: writableComputedRef(() => nuxtApp._asyncData[key.value]?.data),
+				pending: writableComputedRef(() => nuxtApp._asyncData[key.value]?.pending),
+				status: writableComputedRef(() => nuxtApp._asyncData[key.value]?.status),
+				error: writableComputedRef(() => nuxtApp._asyncData[key.value]?.error),
+				refresh: (...args) => {
+					if (!nuxtApp._asyncData[key.value]?._init) return createInitialFetch()();
+					return nuxtApp._asyncData[key.value].execute(...args);
+				},
+				execute: (...args) => asyncReturn.refresh(...args),
+				clear: () => {
+					const entry = nuxtApp._asyncData[key.value];
+					if (entry?._abortController) try {
+						entry._abortController.abort(new DOMException("AsyncData aborted by user.", "AbortError"));
+					} finally {
+						entry._abortController = void 0;
+					}
+					clearNuxtDataByKey(nuxtApp, key.value);
+				}
+			};
+			const asyncDataPromise = Promise.resolve(nuxtApp._asyncDataPromises[key.value]).then(() => asyncReturn);
+			Object.assign(asyncDataPromise, asyncReturn);
+			Object.defineProperties(asyncDataPromise, {
+				then: {
+					enumerable: true,
+					value: asyncDataPromise.then.bind(asyncDataPromise)
+				},
+				catch: {
+					enumerable: true,
+					value: asyncDataPromise.catch.bind(asyncDataPromise)
+				},
+				finally: {
+					enumerable: true,
+					value: asyncDataPromise.finally.bind(asyncDataPromise)
+				}
+			});
+			return asyncDataPromise;
 		}
-	}),
-	defineNuxtPlugin({ name: "nuxt:global-components" })
+		return useAsyncData;
+	}
+});
+var useAsyncData = createUseAsyncData.__nuxt_factory();
+createUseAsyncData.__nuxt_factory({
+	lazy: true,
+	_functionName: "useLazyAsyncData"
+});
+function writableComputedRef(getter) {
+	return computed({
+		get() {
+			return getter()?.value;
+		},
+		set(value) {
+			const ref = getter();
+			if (ref) ref.value = value;
+		}
+	});
+}
+function _isAutoKeyNeeded(keyOrFetcher, fetcher) {
+	if (typeof keyOrFetcher === "string") return false;
+	if (typeof keyOrFetcher === "object" && keyOrFetcher !== null) return false;
+	if (typeof keyOrFetcher === "function" && typeof fetcher === "function") return false;
+	return true;
+}
+function clearNuxtDataByKey(nuxtApp, key) {
+	delete nuxtApp.payload.data[key];
+	delete nuxtApp.payload._errors[key];
+	if (nuxtApp._asyncData[key]) {
+		nuxtApp._asyncData[key].data.value = unref(nuxtApp._asyncData[key]._default());
+		nuxtApp._asyncData[key].error.value = void 0;
+		nuxtApp._asyncData[key].status.value = "idle";
+		nuxtApp._asyncData[key]._initialCachedData = void 0;
+	}
+	delete nuxtApp._asyncDataPromises[key];
+}
+function pick(obj, keys) {
+	const newObj = {};
+	for (const key of keys) newObj[key] = obj[key];
+	return newObj;
+}
+function buildAsyncData(nuxtApp, key, _handler, options, initialCachedData) {
+	nuxtApp.payload._errors[key] ??= void 0;
+	const hasCustomGetCachedData = options.getCachedData !== getDefaultCachedData;
+	const handler = _handler ;
+	const _ref = options.deep ? ref : shallowRef;
+	const hasCachedData = initialCachedData !== void 0;
+	const unsubRefreshAsyncData = nuxtApp.hook("app:data:refresh", async (keys) => {
+		if (!keys || keys.includes(key)) await asyncData.execute({ cause: "refresh:hook" });
+	});
+	const asyncData = {
+		data: _ref(hasCachedData ? initialCachedData : options.default()),
+		pending: computed(() => asyncData.status.value === "pending"),
+		error: toRef(nuxtApp.payload._errors, key),
+		status: shallowRef("idle"),
+		execute: (...args) => {
+			const [_opts, newValue = void 0] = args;
+			const opts = _opts && newValue === void 0 && typeof _opts === "object" ? _opts : {};
+			if (nuxtApp._asyncDataPromises[key]) {
+				if ((opts.dedupe ?? options.dedupe) === "defer") return nuxtApp._asyncDataPromises[key];
+			}
+			{
+				const cachedData = "cachedData" in opts ? opts.cachedData : options.getCachedData(key, nuxtApp, { cause: opts.cause ?? "refresh:manual" });
+				if (cachedData !== void 0) {
+					nuxtApp.payload.data[key] = asyncData.data.value = cachedData;
+					asyncData.error.value = void 0;
+					asyncData.status.value = "success";
+					return Promise.resolve(cachedData);
+				}
+			}
+			if (toValue(options.enabled) === false) return Promise.resolve(asyncData.data.value);
+			if (asyncData._abortController) asyncData._abortController.abort(new DOMException("AsyncData request cancelled by deduplication", "AbortError"));
+			asyncData._abortController = new AbortController();
+			asyncData.status.value = "pending";
+			const cleanupController = new AbortController();
+			const promise = new Promise((resolve, reject) => {
+				try {
+					const timeout = opts.timeout ?? options.timeout;
+					const mergedSignal = mergeAbortSignals([asyncData._abortController?.signal, opts?.signal], cleanupController.signal, timeout);
+					if (mergedSignal.aborted) {
+						const reason = mergedSignal.reason;
+						reject(reason instanceof Error ? reason : new DOMException(String(reason ?? "Aborted"), "AbortError"));
+						return;
+					}
+					mergedSignal.addEventListener("abort", () => {
+						const reason = mergedSignal.reason;
+						reject(reason instanceof Error ? reason : new DOMException(String(reason ?? "Aborted"), "AbortError"));
+					}, {
+						once: true,
+						signal: cleanupController.signal
+					});
+					return Promise.resolve(handler(nuxtApp, { signal: mergedSignal })).then(resolve, reject);
+				} catch (err) {
+					reject(err);
+				}
+			}).then(async (_result) => {
+				if (nuxtApp._asyncDataPromises[key] !== promise) return;
+				let result = _result;
+				if (options.transform) result = await options.transform(_result);
+				if (options.pick) result = pick(result, options.pick);
+				nuxtApp.payload.data[key] = result;
+				asyncData.data.value = result;
+				asyncData.error.value = void 0;
+				asyncData.status.value = "success";
+			}).catch((error) => {
+				if (nuxtApp._asyncDataPromises[key] !== promise) return nuxtApp._asyncDataPromises[key];
+				if (asyncData._abortController?.signal.aborted) return nuxtApp._asyncDataPromises[key];
+				if (typeof DOMException !== "undefined" && error instanceof DOMException && error.name === "AbortError") {
+					asyncData.status.value = "idle";
+					return nuxtApp._asyncDataPromises[key];
+				}
+				asyncData.error.value = createError$1(error);
+				asyncData.data.value = unref(options.default());
+				asyncData.status.value = "error";
+			}).finally(() => {
+				cleanupController.abort();
+				if (nuxtApp._asyncDataPromises[key] === promise) delete nuxtApp._asyncDataPromises[key];
+			});
+			nuxtApp._asyncDataPromises[key] = promise;
+			return nuxtApp._asyncDataPromises[key];
+		},
+		_execute: debounceTick((...args) => asyncData.execute(...args)),
+		_default: options.default,
+		_deps: 0,
+		_init: true,
+		_hash: void 0,
+		_off: () => {
+			unsubRefreshAsyncData();
+			if (nuxtApp._asyncData[key]?._init) nuxtApp._asyncData[key]._init = false;
+			if (nuxtApp._asyncDataPromises[key]) {
+				asyncData._abortController?.abort(new DOMException("AsyncData request cancelled by unmount", "AbortError"));
+				delete nuxtApp._asyncDataPromises[key];
+			}
+			if (!hasCustomGetCachedData) nextTick(() => {
+				if (!nuxtApp._asyncData[key]?._init) {
+					clearNuxtDataByKey(nuxtApp, key);
+					asyncData.execute = () => Promise.resolve();
+				}
+			});
+		}
+	};
+	return asyncData;
+}
+var getDefault = () => void 0;
+var getDefaultCachedData = (key, nuxtApp, ctx) => {
+	if (nuxtApp.isHydrating) return nuxtApp.payload.data[key];
+	if (ctx.cause !== "refresh:manual" && ctx.cause !== "refresh:hook") return nuxtApp.static.data[key];
+};
+function mergeAbortSignals(signals, cleanupSignal, timeout) {
+	const list = signals.filter((s) => !!s);
+	if (typeof timeout === "number" && timeout >= 0) {
+		const timeoutSignal = AbortSignal.timeout?.(timeout);
+		if (timeoutSignal) list.push(timeoutSignal);
+	}
+	if (AbortSignal.any) return AbortSignal.any(list);
+	const controller = new AbortController();
+	for (const sig of list) if (sig.aborted) {
+		const reason = sig.reason ?? new DOMException("Aborted", "AbortError");
+		try {
+			controller.abort(reason);
+		} catch {
+			controller.abort();
+		}
+		return controller.signal;
+	}
+	const onAbort = () => {
+		const reason = list.find((s) => s.aborted)?.reason ?? new DOMException("Aborted", "AbortError");
+		try {
+			controller.abort(reason);
+		} catch {
+			controller.abort();
+		}
+	};
+	for (const sig of list) sig.addEventListener?.("abort", onAbort, {
+		once: true,
+		signal: cleanupSignal
+	});
+	return controller.signal;
+}
+//#endregion
+//#region node_modules/nuxt/dist/app/composables/state.js
+var useStateKeyPrefix = "$s";
+function useState(...args) {
+	const autoKey = typeof args[args.length - 1] === "string" ? args.pop() : void 0;
+	if (typeof args[0] !== "string") args.unshift(autoKey);
+	const [_key, init] = args;
+	if (!_key || typeof _key !== "string") throw stateDiagnostics.NUXT_E7009({ key: _key });
+	if (init !== void 0 && typeof init !== "function") throw stateDiagnostics.NUXT_E7007({ type: typeof init });
+	const key = useStateKeyPrefix + _key;
+	const nuxtApp = useNuxtApp();
+	const state = toRef(nuxtApp.payload.state, key);
+	if (init) nuxtApp._state[key] ??= { _default: init };
+	if (state.value === void 0 && init) {
+		const initialValue = init();
+		if (isRef(initialValue)) {
+			nuxtApp.payload.state[key] = initialValue;
+			return initialValue;
+		}
+		state.value = initialValue;
+	}
+	return state;
+}
+//#endregion
+//#region node_modules/nuxt/dist/app/composables/ssr.js
+var $fetch$1$1 = $fetch$1$2;
+/** @since 3.0.0 */
+function useRequestEvent(nuxtApp) {
+	nuxtApp ||= useNuxtApp();
+	return nuxtApp.ssrContext?.event;
+}
+/** @since 3.2.0 */
+function useRequestFetch() {
+	return useRequestEvent()?.$fetch || $fetch$1$1;
+}
+//#endregion
+//#region node_modules/nuxt/dist/app/composables/fetch.js
+var $fetch$1 = $fetch$1$2;
+var MAYBE_REF_OR_GETTER_OPTION_KEYS = [
+	"method",
+	"baseURL",
+	"query",
+	"params",
+	"body",
+	"headers"
 ];
+function generateOptionSegments(opts) {
+	const segments = [toValue(opts.method)?.toUpperCase() || "GET", toValue(opts.baseURL)];
+	for (const _obj of [opts.query || opts.params]) {
+		const obj = toValue(_obj);
+		if (!obj) continue;
+		const unwrapped = {};
+		for (const [key, value] of Object.entries(obj)) unwrapped[toValue(key)] = toValue(value);
+		segments.push(unwrapped);
+	}
+	if (opts.body) {
+		const value = toValue(opts.body);
+		if (!value) segments.push(hashKey(value));
+		else if (value instanceof ArrayBuffer) segments.push(hashKey(Object.fromEntries([...new Uint8Array(value).entries()].map(([k, v]) => [k, v.toString()]))));
+		else if (value instanceof FormData) {
+			const entries = [];
+			for (const entry of value.entries()) {
+				const [key, val] = entry;
+				entries.push([key, val instanceof File ? `${val.name}:${val.size}:${val.lastModified}` : val]);
+			}
+			segments.push(hashKey(entries));
+		} else if (isPlainObject(value)) segments.push(hashKey(reactive(value)));
+		else try {
+			segments.push(hashKey(value));
+		} catch {
+			dataDiagnostics.NUXT_E3002({ cause: value });
+		}
+	}
+	return segments;
+}
+/**
+* A factory function to create a custom `useFetch` composable with pre-defined default options.
+* @since 4.2.0
+*/
+var createUseFetch = defineKeyedFunctionFactory({
+	name: "createUseFetch",
+	factory(options = {}) {
+		function useFetch(request, arg1, arg2) {
+			const [opts = {}, autoKey] = typeof arg1 === "string" ? [{}, arg1] : [arg1, arg2];
+			const factoryOptions = typeof options === "function" ? options(opts) : options;
+			const { server, lazy, default: defaultFn, transform, pick, watch: watchSources, immediate, getCachedData, deep, dedupe, timeout, enabled, ...fetchOptions } = {
+				...typeof options === "function" ? {} : factoryOptions,
+				...opts,
+				...typeof options === "function" ? factoryOptions : {}
+			};
+			const _request = computed(() => toValue(request));
+			const key = computed(() => toValue(fetchOptions.key) || "$f" + hashKey([
+				autoKey,
+				typeof _request.value === "string" ? _request.value : "",
+				...generateOptionSegments(fetchOptions)
+			]));
+			if (!fetchOptions.baseURL && typeof _request.value === "string" && _request.value[0] === "/" && _request.value[1] === "/") throw dataDiagnostics.NUXT_E3001({ url: _request.value });
+			const _fetchOptions = reactive({
+				...fetchDefaults,
+				...fetchOptions,
+				cache: typeof fetchOptions.cache === "boolean" ? void 0 : fetchOptions.cache
+			});
+			const _asyncDataOptions = {
+				server,
+				lazy,
+				default: defaultFn,
+				transform,
+				pick,
+				immediate,
+				getCachedData,
+				deep,
+				dedupe,
+				timeout,
+				enabled,
+				watch: watchSources === false ? [] : [...watchSources || [], _fetchOptions]
+			};
+			if (watchSources === false) _asyncDataOptions._keyTriggersExecute = false;
+			return useAsyncData(key, (_, { signal }) => {
+				let _$fetch = fetchOptions.$fetch || $fetch$1;
+				if (!fetchOptions.$fetch) {
+					if (typeof _request.value === "string" && _request.value[0] === "/" && (!toValue(fetchOptions.baseURL) || toValue(fetchOptions.baseURL)[0] === "/")) _$fetch = useRequestFetch();
+				}
+				const resolvedOptions = {
+					signal,
+					..._fetchOptions
+				};
+				for (const key of MAYBE_REF_OR_GETTER_OPTION_KEYS) if (typeof resolvedOptions[key] === "function") resolvedOptions[key] = toValue(resolvedOptions[key]);
+				return _$fetch(_request.value, resolvedOptions);
+			}, _asyncDataOptions);
+		}
+		return useFetch;
+	}
+});
+createUseFetch.__nuxt_factory();
+createUseFetch.__nuxt_factory({
+	lazy: true,
+	_functionName: "useLazyFetch"
+});
+//#endregion
+//#region node_modules/nuxt/dist/app/composables/cookie.js
+function parseCookieValue(value) {
+	if (value === "undefined") return;
+	try {
+		const parsed = JSON.parse(value);
+		if (typeof parsed === "number" && String(parsed) !== value) return value;
+		return parsed;
+	} catch {
+		return value;
+	}
+}
+var CookieDefaults = {
+	path: "/",
+	watch: true,
+	decode: (val) => val ? parseCookieValue(decodeURIComponent(val)) : val,
+	encode: (val) => {
+		if (typeof val !== "string" || val === "undefined") return encodeURIComponent(JSON.stringify(val));
+		try {
+			if (typeof JSON.parse(val) !== "string") return encodeURIComponent(JSON.stringify(val));
+		} catch {}
+		return encodeURIComponent(val);
+	},
+	refresh: false
+};
+function useCookie(name, _opts) {
+	const opts = {
+		...CookieDefaults,
+		..._opts
+	};
+	opts.filter ??= (key) => key === name;
+	const cookies = readRawCookies(opts) || {};
+	let delay;
+	if (opts.maxAge !== void 0) delay = opts.maxAge * 1e3;
+	else if (opts.expires) delay = opts.expires.getTime() - Date.now();
+	const cookie = cookieServerRef(name, klona(delay !== void 0 && delay <= 0 ? void 0 : cookies[name] ?? opts.default?.()));
+	{
+		const nuxtApp = useNuxtApp();
+		const writeFinalCookieValue = () => {
+			const valueIsSame = isEqual(cookie.value, cookies[name]);
+			if (opts.readonly || valueIsSame && !opts.refresh) return;
+			nuxtApp._cookiesChanged ||= {};
+			if (valueIsSame && opts.refresh && !nuxtApp._cookiesChanged[name]) return;
+			nuxtApp._cookies ||= {};
+			if (name in nuxtApp._cookies) {
+				if (isEqual(cookie.value, nuxtApp._cookies[name])) return;
+			}
+			nuxtApp._cookies[name] = cookie.value;
+			const encoded = cookie.value === null || cookie.value === void 0 ? void 0 : opts.encode(cookie.value);
+			writeServerCookie(useRequestEvent(nuxtApp), name, encoded, opts);
+		};
+		const unhook = nuxtApp.hooks.hookOnce("app:rendered", writeFinalCookieValue);
+		nuxtApp.hooks.hookOnce("app:error", () => {
+			unhook();
+			return writeFinalCookieValue();
+		});
+	}
+	return cookie;
+}
+function readRawCookies(opts = {}) {
+	return parse(getRequestHeader(useRequestEvent(), "cookie") || "", opts);
+}
+var identityEncode = (val) => val;
+function toSerializeOptions(opts) {
+	const { encode: _encode, decode: _decode, ...rest } = opts;
+	return {
+		...rest,
+		encode: identityEncode
+	};
+}
+function writeServerCookie(event, name, value, opts = {}) {
+	if (event) {
+		const serializeOpts = toSerializeOptions(opts);
+		if (value !== void 0) return setCookie(event, name, value, serializeOpts);
+		if (getCookie(event, name) !== void 0) return deleteCookie(event, name, serializeOpts);
+	}
+}
+/**
+* Custom ref that tracks explicit cookie writes on the server.
+*
+* This is required for the `refresh` option to ensure the cookie is
+* re-written on SSR even when the value remains unchanged.
+*/
+function cookieServerRef(name, value) {
+	const internalRef = ref(value);
+	const nuxtApp = useNuxtApp();
+	return customRef((track, trigger) => {
+		return {
+			get() {
+				track();
+				return internalRef.value;
+			},
+			set(newValue) {
+				nuxtApp._cookiesChanged ||= {};
+				nuxtApp._cookiesChanged[name] = true;
+				internalRef.value = newValue;
+				trigger();
+			}
+		};
+	});
+}
 //#endregion
 //#region node_modules/nuxt/dist/app/composables/layout.js
 var routeRulesMatcher = virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Froute_rules_default;
@@ -1392,10 +2157,310 @@ function resolveLayoutName(route, name) {
 	return unref(name) ?? route?.meta.layout ?? routeRulesMatcher(route?.path ?? "/").appLayout ?? "default";
 }
 //#endregion
+//#region node_modules/nuxt/dist/app/components/nuxt-link.js
+var firstNonUndefined = (...args) => args.find((arg) => arg !== void 0);
+/**
+* Reject URL strings that would resolve to a script-capable protocol when used as the
+* `href` of an anchor element. Returns the value unchanged when safe, or `null`.
+*
+* The denylist is delegated to `ufo`'s `isScriptProtocol` so it stays in sync with the
+* check used by `navigateTo` (currently `javascript:`, `data:`, `vbscript:`, `blob:`).
+* ASCII whitespace and control characters are stripped first because browser URL
+* parsers tolerate them before the scheme, and `view-source:` is peeled recursively
+* because Chromium resolves it transparently to the inner URL.
+*/
+function sanitizeExternalHref(value) {
+	let candidate = value.replace(/[\u0000-\u001F\s]+/g, "");
+	while (candidate.toLowerCase().startsWith("view-source:")) candidate = candidate.slice(12);
+	const colon = candidate.indexOf(":");
+	if (colon > 0 && isScriptProtocol(candidate.slice(0, colon + 1))) return null;
+	return value;
+}
+/* @__NO_SIDE_EFFECTS__ */
+function defineNuxtLink(options) {
+	const componentName = options.componentName || "NuxtLink";
+	function isHashLinkWithoutHashMode(link) {
+		return typeof link === "string" && link.startsWith("#");
+	}
+	function resolveTrailingSlashBehavior(to, resolve, trailingSlash) {
+		const effectiveTrailingSlash = trailingSlash ?? options.trailingSlash;
+		if (!to || effectiveTrailingSlash !== "append" && effectiveTrailingSlash !== "remove") return to;
+		if (typeof to === "string") return applyTrailingSlashBehavior(to, effectiveTrailingSlash);
+		const path = "path" in to && to.path !== void 0 ? to.path : resolve(to).path;
+		return {
+			...to,
+			name: void 0,
+			path: applyTrailingSlashBehavior(path, effectiveTrailingSlash)
+		};
+	}
+	function useNuxtLink(props) {
+		const router = useRouter();
+		const config = /* @__PURE__ */ useRuntimeConfig();
+		const hasTarget = computed(() => !!unref(props.target) && unref(props.target) !== "_self");
+		const isAbsoluteUrl = computed(() => {
+			const path = unref(props.to) || unref(props.href) || "";
+			return typeof path === "string" && hasProtocol(path, { acceptRelative: true });
+		});
+		const builtinRouterLink = resolveComponent("RouterLink");
+		const useBuiltinLink = builtinRouterLink && typeof builtinRouterLink !== "string" ? builtinRouterLink.useLink : void 0;
+		const isExternal = computed(() => {
+			if (unref(props.external)) return true;
+			const path = unref(props.to) || unref(props.href) || "";
+			if (typeof path === "object") return false;
+			return path === "" || isAbsoluteUrl.value;
+		});
+		const to = computed(() => {
+			const path = unref(props.to) || unref(props.href) || "";
+			if (isExternal.value) return path;
+			return resolveTrailingSlashBehavior(path, router.resolve, unref(props.trailingSlash));
+		});
+		const link = isExternal.value ? void 0 : useBuiltinLink?.({
+			...props,
+			to,
+			viewTransition: unref(props.viewTransition)
+		});
+		const href = computed(() => {
+			const effectiveTrailingSlash = unref(props.trailingSlash) ?? options.trailingSlash;
+			if (!to.value || isAbsoluteUrl.value || isHashLinkWithoutHashMode(to.value)) {
+				const raw = to.value;
+				return typeof raw === "string" ? sanitizeExternalHref(raw) : raw;
+			}
+			if (isExternal.value) {
+				const path = typeof to.value === "object" && "path" in to.value ? resolveRouteObject(to.value) : to.value;
+				const href = typeof path === "object" ? router.resolve(path).href : path;
+				const safe = typeof href === "string" ? sanitizeExternalHref(href) : href;
+				return safe === null ? null : applyTrailingSlashBehavior(safe, effectiveTrailingSlash);
+			}
+			if (typeof to.value === "object") return router.resolve(to.value)?.href ?? null;
+			return applyTrailingSlashBehavior(joinURL(config.app.baseURL, to.value), effectiveTrailingSlash);
+		});
+		return {
+			to,
+			hasTarget,
+			isAbsoluteUrl,
+			isExternal,
+			href,
+			isActive: link?.isActive ?? computed(() => to.value === router.currentRoute.value.path),
+			isExactActive: link?.isExactActive ?? computed(() => to.value === router.currentRoute.value.path),
+			route: link?.route ?? computed(() => router.resolve(to.value)),
+			async navigate(_e) {
+				if (href.value === null) return;
+				await navigateTo(href.value, {
+					replace: unref(props.replace),
+					external: isExternal.value || hasTarget.value
+				});
+			}
+		};
+	}
+	return defineComponent({
+		name: componentName,
+		props: {
+			to: {
+				type: [String, Object],
+				default: void 0,
+				required: false
+			},
+			href: {
+				type: [String, Object],
+				default: void 0,
+				required: false
+			},
+			target: {
+				type: String,
+				default: void 0,
+				required: false
+			},
+			rel: {
+				type: String,
+				default: void 0,
+				required: false
+			},
+			noRel: {
+				type: Boolean,
+				default: void 0,
+				required: false
+			},
+			prefetch: {
+				type: Boolean,
+				default: void 0,
+				required: false
+			},
+			prefetchOn: {
+				type: [String, Object],
+				default: void 0,
+				required: false
+			},
+			noPrefetch: {
+				type: Boolean,
+				default: void 0,
+				required: false
+			},
+			activeClass: {
+				type: String,
+				default: void 0,
+				required: false
+			},
+			exactActiveClass: {
+				type: String,
+				default: void 0,
+				required: false
+			},
+			prefetchedClass: {
+				type: String,
+				default: void 0,
+				required: false
+			},
+			replace: {
+				type: Boolean,
+				default: void 0,
+				required: false
+			},
+			ariaCurrentValue: {
+				type: String,
+				default: void 0,
+				required: false
+			},
+			external: {
+				type: Boolean,
+				default: void 0,
+				required: false
+			},
+			custom: {
+				type: Boolean,
+				default: void 0,
+				required: false
+			},
+			trailingSlash: {
+				type: String,
+				default: void 0,
+				required: false
+			}
+		},
+		useLink: useNuxtLink,
+		setup(props, { slots }) {
+			const router = useRouter();
+			const { to, href, navigate, isExternal, hasTarget, isAbsoluteUrl } = useNuxtLink(props);
+			const prefetched = shallowRef(false);
+			const el = void 0;
+			const elRef = void 0;
+			function shouldPrefetch(mode) {
+				return false;
+			}
+			async function prefetch(nuxtApp = useNuxtApp()) {}
+			return () => {
+				const target = props.target || null;
+				const rel = firstNonUndefined(props.noRel ? "" : props.rel, options.externalRelAttribute, isAbsoluteUrl.value || hasTarget.value ? "noopener noreferrer" : "") || null;
+				const getCustomSlotProps = (routerLinkSlotProps) => ({
+					href: href.value,
+					navigate,
+					get route() {
+						if (!href.value) return;
+						const url = new URL(href.value, "http://localhost");
+						return {
+							path: url.pathname,
+							fullPath: url.pathname,
+							get query() {
+								return parseQuery(url.search);
+							},
+							hash: url.hash,
+							params: {},
+							name: void 0,
+							matched: [],
+							redirectedFrom: void 0,
+							meta: {},
+							href: href.value
+						};
+					},
+					rel,
+					target,
+					isExternal: isExternal.value || hasTarget.value,
+					isActive: false,
+					isExactActive: false,
+					...routerLinkSlotProps,
+					prefetch,
+					prefetched: prefetched.value,
+					shouldPrefetch
+				});
+				if (!isExternal.value && !hasTarget.value && !isHashLinkWithoutHashMode(to.value)) {
+					const routerLinkProps = {
+						ref: elRef,
+						to: to.value,
+						activeClass: props.activeClass || options.activeClass,
+						exactActiveClass: props.exactActiveClass || options.exactActiveClass,
+						replace: props.replace,
+						ariaCurrentValue: props.ariaCurrentValue,
+						custom: props.custom
+					};
+					if (!props.custom) routerLinkProps.rel = props.rel || void 0;
+					return h(resolveComponent("RouterLink"), routerLinkProps, props.custom && slots.default ? { default: (slotProps) => slots.default(getCustomSlotProps(slotProps)) } : slots.default);
+				}
+				if (props.custom) {
+					if (!slots.default) return null;
+					return slots.default(getCustomSlotProps());
+				}
+				return h("a", {
+					ref: el,
+					href: href.value || null,
+					rel,
+					target,
+					onClick: async (event) => {
+						if (isExternal.value || hasTarget.value) return;
+						event.preventDefault();
+						try {
+							const encodedHref = encodeRoutePath(href.value ?? "");
+							return await (props.replace ? router.replace(encodedHref) : router.push(encodedHref));
+						} finally {}
+					}
+				}, slots.default?.());
+			};
+		}
+	});
+}
+var NuxtLink = /* @__PURE__ */ defineNuxtLink(nuxtLinkDefaults);
+function applyTrailingSlashBehavior(to, trailingSlash) {
+	if (trailingSlash !== "append" && trailingSlash !== "remove") return to;
+	const normalizeFn = trailingSlash === "append" ? withTrailingSlash : withoutTrailingSlash;
+	if (hasProtocol(to) && !to.startsWith("http")) return to;
+	return normalizeFn(to, true);
+}
+//#endregion
+//#region virtual:nuxt:node_modules%2F.cache%2Fnuxt%2F.nuxt%2Fplugins.server.mjs
+var virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Fplugins_server_default = [
+	plugin$2,
+	plugin$1,
+	plugin,
+	virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Fcomponents_plugin_default,
+	defineNuxtPlugin((nuxtApp) => {
+		nuxtApp.vueApp.directive("reveal", {
+			getSSRProps(binding) {
+				let effect = "fade-up";
+				let delay = null;
+				let duration = null;
+				if (typeof binding.value === "string") effect = binding.value || "fade-up";
+				else if (binding.value && typeof binding.value === "object") {
+					effect = binding.value.effect || "fade-up";
+					if (typeof binding.value.delay === "number") delay = binding.value.delay;
+					if (typeof binding.value.duration === "number") duration = binding.value.duration;
+				}
+				const styles = [];
+				if (delay !== null) styles.push(`--reveal-delay: ${delay}ms`);
+				if (duration !== null) styles.push(`--reveal-duration: ${duration}ms`);
+				return {
+					"data-reveal": effect,
+					class: "reveal-item",
+					style: styles.length ? styles.join("; ") : void 0
+				};
+			},
+			mounted(el, binding) {},
+			unmounted(el) {}
+		});
+	})
+];
+//#endregion
 //#region virtual:nuxt:node_modules%2F.cache%2Fnuxt%2F.nuxt%2Flayouts.mjs
 var virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Flayouts_default = {
-	admin: defineAsyncComponent(() => import('../build/admin-5fU9b6Z6.mjs').then((m) => m.default || m)),
-	default: defineAsyncComponent(() => import('../build/default-DQnUwUL5.mjs').then((m) => m.default || m))
+	admin: defineAsyncComponent(() => import('../build/admin-DPP5C0jp.mjs').then((m) => m.default || m)),
+	default: defineAsyncComponent(() => import('../build/default-B9b_7ggI.mjs').then((m) => m.default || m))
 };
 //#endregion
 //#region node_modules/nuxt/dist/app/components/nuxt-layout.js
@@ -1430,7 +2495,7 @@ var nuxt_layout_default = defineComponent({
 	setup(props, context) {
 		const nuxtApp = useNuxtApp();
 		const injectedRoute = inject(PageRouteSymbol);
-		const route = !injectedRoute || injectedRoute === useRoute$2() ? useRoute() : injectedRoute;
+		const route = !injectedRoute || injectedRoute === useRoute() ? useRoute$1() : injectedRoute;
 		const layout = computed(() => {
 			let layout = resolveLayoutName(route, props.name);
 			if (layout && !(layout in virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Flayouts_default)) {
@@ -1498,10 +2563,10 @@ var LayoutProvider = defineComponent({
 		const name = props.name;
 		if (props.shouldProvide) provide(LayoutMetaSymbol, { isCurrent: (route) => name === false || name === resolveLayoutName(route) });
 		const injectedRoute = inject(PageRouteSymbol);
-		const isNotWithinNuxtPage = injectedRoute && injectedRoute === useRoute$2();
+		const isNotWithinNuxtPage = injectedRoute && injectedRoute === useRoute();
 		const enclosingLayout = inject(LayoutMetaSymbol, null);
 		if (isNotWithinNuxtPage) {
-			const vueRouterRoute = useRoute();
+			const vueRouterRoute = useRoute$1();
 			const reactiveChildRoute = {};
 			for (const _key in vueRouterRoute) {
 				const key = _key;
@@ -1614,137 +2679,6 @@ function normalizeSlot(slot, data) {
 	return slotContent.length === 1 ? h(slotContent[0]) : h(Fragment, void 0, slotContent);
 }
 //#endregion
-//#region node_modules/nuxt/dist/app/composables/state.js
-var useStateKeyPrefix = "$s";
-function useState(...args) {
-	const autoKey = typeof args[args.length - 1] === "string" ? args.pop() : void 0;
-	if (typeof args[0] !== "string") args.unshift(autoKey);
-	const [_key, init] = args;
-	if (!_key || typeof _key !== "string") throw stateDiagnostics.NUXT_E7009({ key: _key });
-	if (init !== void 0 && typeof init !== "function") throw stateDiagnostics.NUXT_E7007({ type: typeof init });
-	const key = useStateKeyPrefix + _key;
-	const nuxtApp = useNuxtApp();
-	const state = toRef(nuxtApp.payload.state, key);
-	if (init) nuxtApp._state[key] ??= { _default: init };
-	if (state.value === void 0 && init) {
-		const initialValue = init();
-		if (isRef(initialValue)) {
-			nuxtApp.payload.state[key] = initialValue;
-			return initialValue;
-		}
-		state.value = initialValue;
-	}
-	return state;
-}
-//#endregion
-//#region node_modules/nuxt/dist/app/composables/ssr.js
-/** @since 3.0.0 */
-function useRequestEvent(nuxtApp) {
-	nuxtApp ||= useNuxtApp();
-	return nuxtApp.ssrContext?.event;
-}
-//#endregion
-//#region node_modules/nuxt/dist/app/composables/cookie.js
-function parseCookieValue(value) {
-	if (value === "undefined") return;
-	try {
-		const parsed = JSON.parse(value);
-		if (typeof parsed === "number" && String(parsed) !== value) return value;
-		return parsed;
-	} catch {
-		return value;
-	}
-}
-var CookieDefaults = {
-	path: "/",
-	watch: true,
-	decode: (val) => val ? parseCookieValue(decodeURIComponent(val)) : val,
-	encode: (val) => {
-		if (typeof val !== "string" || val === "undefined") return encodeURIComponent(JSON.stringify(val));
-		try {
-			if (typeof JSON.parse(val) !== "string") return encodeURIComponent(JSON.stringify(val));
-		} catch {}
-		return encodeURIComponent(val);
-	},
-	refresh: false
-};
-function useCookie(name, _opts) {
-	const opts = {
-		...CookieDefaults,
-		..._opts
-	};
-	opts.filter ??= (key) => key === name;
-	const cookies = readRawCookies(opts) || {};
-	let delay;
-	if (opts.maxAge !== void 0) delay = opts.maxAge * 1e3;
-	else if (opts.expires) delay = opts.expires.getTime() - Date.now();
-	const cookie = cookieServerRef(name, klona(delay !== void 0 && delay <= 0 ? void 0 : cookies[name] ?? opts.default?.()));
-	{
-		const nuxtApp = useNuxtApp();
-		const writeFinalCookieValue = () => {
-			const valueIsSame = isEqual(cookie.value, cookies[name]);
-			if (opts.readonly || valueIsSame && !opts.refresh) return;
-			nuxtApp._cookiesChanged ||= {};
-			if (valueIsSame && opts.refresh && !nuxtApp._cookiesChanged[name]) return;
-			nuxtApp._cookies ||= {};
-			if (name in nuxtApp._cookies) {
-				if (isEqual(cookie.value, nuxtApp._cookies[name])) return;
-			}
-			nuxtApp._cookies[name] = cookie.value;
-			const encoded = cookie.value === null || cookie.value === void 0 ? void 0 : opts.encode(cookie.value);
-			writeServerCookie(useRequestEvent(nuxtApp), name, encoded, opts);
-		};
-		const unhook = nuxtApp.hooks.hookOnce("app:rendered", writeFinalCookieValue);
-		nuxtApp.hooks.hookOnce("app:error", () => {
-			unhook();
-			return writeFinalCookieValue();
-		});
-	}
-	return cookie;
-}
-function readRawCookies(opts = {}) {
-	return parse(getRequestHeader(useRequestEvent(), "cookie") || "", opts);
-}
-var identityEncode = (val) => val;
-function toSerializeOptions(opts) {
-	const { encode: _encode, decode: _decode, ...rest } = opts;
-	return {
-		...rest,
-		encode: identityEncode
-	};
-}
-function writeServerCookie(event, name, value, opts = {}) {
-	if (event) {
-		const serializeOpts = toSerializeOptions(opts);
-		if (value !== void 0) return setCookie(event, name, value, serializeOpts);
-		if (getCookie(event, name) !== void 0) return deleteCookie(event, name, serializeOpts);
-	}
-}
-/**
-* Custom ref that tracks explicit cookie writes on the server.
-*
-* This is required for the `refresh` option to ensure the cookie is
-* re-written on SSR even when the value remains unchanged.
-*/
-function cookieServerRef(name, value) {
-	const internalRef = ref(value);
-	const nuxtApp = useNuxtApp();
-	return customRef((track, trigger) => {
-		return {
-			get() {
-				track();
-				return internalRef.value;
-			},
-			set(newValue) {
-				nuxtApp._cookiesChanged ||= {};
-				nuxtApp._cookiesChanged[name] = true;
-				internalRef.value = newValue;
-				trigger();
-			}
-		};
-	});
-}
-//#endregion
 //#region app/composables/useAuth.ts
 var useAuth = () => {
 	const currentUser = useState("currentUser", () => null);
@@ -1768,7 +2702,7 @@ var useAuth = () => {
 			return;
 		}
 		try {
-			const data = await $fetch$1(`${getApiUrl()}/auth/me`, { headers: { Authorization: `Bearer ${userToken.value}` } });
+			const data = await $fetch$1$2(`${getApiUrl()}/auth/me`, { headers: { Authorization: `Bearer ${userToken.value}` } });
 			if (data) {
 				const nameParts = data.name.split(" ");
 				currentUser.value = {
@@ -1791,7 +2725,7 @@ var useAuth = () => {
 	};
 	const register = async (name, email, password) => {
 		try {
-			await $fetch$1(`${getApiUrl()}/auth/register`, {
+			await $fetch$1$2(`${getApiUrl()}/auth/register`, {
 				method: "POST",
 				body: {
 					name,
@@ -1813,7 +2747,7 @@ var useAuth = () => {
 	};
 	const login = async (email, password) => {
 		try {
-			const data = await $fetch$1(`${getApiUrl()}/auth/login`, {
+			const data = await $fetch$1$2(`${getApiUrl()}/auth/login`, {
 				method: "POST",
 				body: {
 					email,
@@ -1842,7 +2776,7 @@ var useAuth = () => {
 	};
 	const logout = async () => {
 		try {
-			if (userToken.value) await $fetch$1(`${getApiUrl()}/auth/logout`, {
+			if (userToken.value) await $fetch$1$2(`${getApiUrl()}/auth/logout`, {
 				method: "POST",
 				headers: { Authorization: `Bearer ${userToken.value}` }
 			}).catch(() => {});
@@ -1928,8 +2862,8 @@ var _sfc_main$1 = {
 		const statusText = _error.statusMessage ?? (is404 ? "Page Not Found" : "Internal Server Error");
 		const description = _error.message || _error.toString();
 		const stack = void 0;
-		const _Error404 = defineAsyncComponent(() => import('../build/error-404-D_5OnZMm.mjs'));
-		const _Error = defineAsyncComponent(() => import('../build/error-500-d1Eee0C6.mjs'));
+		const _Error404 = defineAsyncComponent(() => import('../build/error-404-BgqoeDuh.mjs'));
+		const _Error = defineAsyncComponent(() => import('../build/error-500-DOmxO8gX.mjs'));
 		const ErrorTemplate = is404 ? _Error404 : _Error;
 		return (_ctx, _push, _parent, _attrs) => {
 			_push(ssrRenderComponent(unref(ErrorTemplate), mergeProps({
@@ -1962,9 +2896,9 @@ var _sfc_main = {
 		nuxtApp.deferHydration();
 		nuxtApp.ssrContext.url;
 		const SingleRenderer = false;
-		provide(PageRouteSymbol, useRoute$2());
+		provide(PageRouteSymbol, useRoute());
 		nuxtApp.hooks.callHookWith((hooks) => hooks.map((hook) => hook()), "vue:setup", []);
-		const error = /* @__PURE__ */ useError();
+		const error = useError();
 		const abortRender = error.value && !nuxtApp.ssrContext.error;
 		function invokeAppErrorHandler(err, target, info) {
 			const errorHandler = nuxtApp.vueApp.config.errorHandler;
@@ -2029,5 +2963,5 @@ const entry = /*#__PURE__*/Object.freeze(/*#__PURE__*/Object.defineProperty({
   default: entry_default
 }, Symbol.toStringTag, { value: 'Module' }));
 
-export { $fetch$1 as $, useState as a, useAuth as b, useHead$1 as c, defineNuxtRouteMiddleware as d, executeAsync as e, useRouter$1 as f, encodeRoutePath as g, useRuntimeConfig as h, useNuxtApp as i, nuxtLinkDefaults as j, appDiagnostics as k, asyncDataDefaults as l, docsBase as m, navigateTo as n, createError$1 as o, prodReporters as p, entry as q, resolveRouteObject as r, sanitizeTag as s, useCookie as u };
+export { $fetch$1$2 as $, NuxtLink as N, useState as a, useAuth as b, useHead$1 as c, defineNuxtRouteMiddleware as d, executeAsync as e, useAsyncData as f, entry as g, navigateTo as n, useCookie as u };
 //# sourceMappingURL=entry.mjs.map

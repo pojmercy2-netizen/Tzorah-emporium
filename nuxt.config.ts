@@ -18,7 +18,7 @@ export default defineNuxtConfig({
         { name: 'description', content: 'Discover authentic USA oil perfumes, Arabian and designer fragrances, pure essential & natural oils, candle craft supplies, pet care, and luxury intimates at TZORAH EMPORIUM.' }
       ],
       link: [
-        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }
+        { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/images/favicon-32.png' }
       ]
     }
   },

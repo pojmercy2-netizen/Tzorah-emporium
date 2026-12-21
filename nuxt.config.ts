@@ -15,10 +15,15 @@ export default defineNuxtConfig({
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: 'Discover authentic USA oil perfumes, Arabian and designer fragrances, pure essential & natural oils, candle craft supplies, pet care, and luxury intimates at TZORAH EMPORIUM.' }
+        { name: 'description', content: 'Discover authentic USA oil perfumes, Arabian and designer fragrances, pure essential & natural oils, candle craft supplies, pet care, and luxury intimates at TZORAH EMPORIUM.' },
+        { name: 'theme-color', content: '#d4af37' },
+        { name: 'apple-mobile-web-app-capable', content: 'yes' },
+        { name: 'apple-mobile-web-app-title', content: 'TZORAH EMPORIUM' }
       ],
       link: [
-        { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/images/favicon-32.png' }
+        { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/images/favicon-32.png' },
+        { rel: 'manifest', href: '/site.webmanifest' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' }
       ]
     }
   },

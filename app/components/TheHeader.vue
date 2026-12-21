@@ -10,7 +10,7 @@
 
       <!-- Logo (desktop left / mobile centre) -->
       <NuxtLink to="/" class="header__logo-link">
-        <img src="/images/favicon.jpeg" alt="TZORAH EMPORIUM Logo" class="header__logo" />
+        <img src="/logo.png" alt="TZORAH EMPORIUM Logo" class="header__logo" />
       </NuxtLink>
 
       <!-- Nav Links (Desktop) -->
@@ -74,7 +74,7 @@
     <div :class="['mobile-drawer', { 'mobile-drawer--open': mobileMenuOpen }]">
       <div class="mobile-drawer__content">
         <div class="mobile-drawer__header">
-          <img src="/images/favicon.jpeg" alt="TZORAH EMPORIUM Logo" class="mobile-drawer__logo" />
+          <img src="/logo.png" alt="TZORAH EMPORIUM Logo" class="mobile-drawer__logo" />
           <button class="mobile-drawer__close" @click="closeMobileMenu">
             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -451,7 +451,7 @@ watch(cartCount, () => {
 
 .header__logo {
   height: 60px;
-  width: 60px;
+  width: auto;
   object-fit: contain;
   transition: var(--transition-smooth);
   position: relative;
@@ -459,7 +459,6 @@ watch(cartCount, () => {
 
 .header--scrolled .header__logo {
   height: 50px;
-  width: 50px;
 }
 
 /* Nav Styles */
@@ -900,7 +899,7 @@ watch(cartCount, () => {
 
 .mobile-drawer__logo {
   height: 60px;
-  width: 60px;
+  width: auto;
   object-fit: contain;
 }
 
@@ -1509,14 +1508,12 @@ watch(cartCount, () => {
 
   .header__logo {
     height: 55px;
-    width: 55px;
   }
 }
 
 @media (max-width: 576px) {
   .header__logo {
     height: 48px;
-    width: 48px;
   }
 }
 </style>
